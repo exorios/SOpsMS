@@ -1,5 +1,6 @@
 /**
  * Shared Navigation, Global Variable Binding & Layout Injector
+ * Supports clean root URL (./) and folder-based pages (prd/ -> .../SOpsMS/prd/)
  */
 (function () {
   const cfg = window.SITE_CONFIG || {
@@ -13,24 +14,33 @@
     referenceProfile: "Single Campus · Nursery to Class 8 · ~500 Learners",
     tagline: "Phone-first, low-friction school operations designed around real-world workflows, explicit authority, and trustworthy records.",
     artifacts: [
-      { id: "home", title: "Overview", shortTitle: "Overview", file: "index.html", category: "HQ" },
-      { id: "brd", title: "Business Requirements Document (BRD)", shortTitle: "1. BRD", file: "brd.html", category: "Strategy" },
-      { id: "prd", title: "Product Requirements Document (PRD)", shortTitle: "2. PRD", file: "prd.html", category: "Strategy" },
-      { id: "stakeholders", title: "Stakeholder & User Analysis", shortTitle: "3. Stakeholders", file: "stakeholders.html", category: "Discovery & UX" },
-      { id: "user-journeys", title: "User Journeys", shortTitle: "4. User Journeys", file: "user-journeys.html", category: "Discovery & UX" },
-      { id: "use-cases", title: "Use Cases", shortTitle: "5. Use Cases", file: "use-cases.html", category: "Behavior & Logic" },
-      { id: "process-models", title: "Process Models", shortTitle: "6. Process Models", file: "process-models.html", category: "Behavior & Logic" },
-      { id: "functional-requirements", title: "Functional Requirements", shortTitle: "7. Functional Reqs", file: "functional-requirements.html", category: "Behavior & Logic" },
-      { id: "business-rules", title: "Business Rules", shortTitle: "8. Business Rules", file: "business-rules.html", category: "Behavior & Logic" },
-      { id: "nfr", title: "Non-Functional Requirements", shortTitle: "9. Non-Functional Reqs", file: "nfr.html", category: "Quality & Delivery" },
-      { id: "user-stories", title: "User Stories & Acceptance Criteria", shortTitle: "10. User Stories", file: "user-stories.html", category: "Quality & Delivery" },
-      { id: "roadmap", title: "Product Roadmap", shortTitle: "11. Roadmap", file: "roadmap.html", category: "Planning & Governance" },
-      { id: "risks-assumptions", title: "Product Risks & Assumptions", shortTitle: "12. Risks & Assumptions", file: "risks-assumptions.html", category: "Planning & Governance" }
+      { id: "home", title: "Overview", shortTitle: "Overview", slug: "", category: "HQ" },
+      { id: "brd", title: "Business Requirements Document (BRD)", shortTitle: "1. BRD", slug: "brd/", category: "Strategy" },
+      { id: "prd", title: "Product Requirements Document (PRD)", shortTitle: "2. PRD", slug: "prd/", category: "Strategy" },
+      { id: "stakeholders", title: "Stakeholder & User Analysis", shortTitle: "3. Stakeholders", slug: "stakeholders/", category: "Discovery & UX" },
+      { id: "user-journeys", title: "User Journeys", shortTitle: "4. User Journeys", slug: "user-journeys/", category: "Discovery & UX" },
+      { id: "use-cases", title: "Use Cases", shortTitle: "5. Use Cases", slug: "use-cases/", category: "Behavior & Logic" },
+      { id: "process-models", title: "Process Models", shortTitle: "6. Process Models", slug: "process-models/", category: "Behavior & Logic" },
+      { id: "functional-requirements", title: "Functional Requirements", shortTitle: "7. Functional Reqs", slug: "functional-requirements/", category: "Behavior & Logic" },
+      { id: "business-rules", title: "Business Rules", shortTitle: "8. Business Rules", slug: "business-rules/", category: "Behavior & Logic" },
+      { id: "nfr", title: "Non-Functional Requirements", shortTitle: "9. Non-Functional Reqs", slug: "nfr/", category: "Quality & Delivery" },
+      { id: "user-stories", title: "User Stories & Acceptance Criteria", shortTitle: "10. User Stories", slug: "user-stories/", category: "Quality & Delivery" },
+      { id: "roadmap", title: "Product Roadmap", shortTitle: "11. Roadmap", slug: "roadmap/", category: "Planning & Governance" },
+      { id: "risks-assumptions", title: "Product Risks & Assumptions", shortTitle: "12. Risks & Assumptions", slug: "risks-assumptions/", category: "Planning & Governance" }
     ]
   };
 
   const pageId = document.body.dataset.page || "home";
+  const isSubpage = pageId !== "home";
+  const assetPrefix = isSubpage ? "../" : "./";
+  const rootHref = isSubpage ? "../" : "./";
   const currentArtifact = cfg.artifacts.find(a => a.id === pageId) || cfg.artifacts[0];
+
+  function resolveHref(item) {
+    if (item.id === "home") return rootHref;
+    const folder = item.slug || (item.file ? item.file.replace(/\.html$/, "/") : "");
+    return isSubpage ? `../${folder}` : folder;
+  }
 
   document.title = pageId === "home"
     ? `${cfg.productShortName} — ${cfg.productName}`
@@ -44,7 +54,7 @@
     navHtml += `<div class="nav-group-label">${cat}</div>`;
     items.forEach(item => {
       const active = item.id === pageId ? "active" : "";
-      navHtml += `<a class="nav-link ${active}" href="${item.file}">${item.shortTitle}</a>`;
+      navHtml += `<a class="nav-link ${active}" href="${resolveHref(item)}">${item.shortTitle}</a>`;
     });
   });
 
@@ -66,7 +76,7 @@
       <div class="topbar-left">
         <button class="menu-btn" id="menu-toggle" aria-label="Toggle Menu">☰</button>
         <div class="breadcrumb">
-          <a href="index.html">${cfg.productShortName}</a>
+          <a href="${rootHref}">${cfg.productShortName}</a>
           ${pageId !== "home" ? ` / <strong>${currentArtifact.title}</strong>` : ` / <strong>Product HQ</strong>`}
         </div>
       </div>
@@ -91,6 +101,14 @@
     const key = el.getAttribute("data-config");
     if (cfg[key] !== undefined) {
       el.textContent = cfg[key];
+    }
+  });
+
+  // Ensure asset links work on both root and subfolder pages
+  document.querySelectorAll("link[rel='stylesheet']").forEach(link => {
+    const href = link.getAttribute("href");
+    if (href && href.startsWith("assets/") && isSubpage) {
+      link.setAttribute("href", assetPrefix + href);
     }
   });
 })();
