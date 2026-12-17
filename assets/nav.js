@@ -6,15 +6,16 @@
   const cfg = window.SITE_CONFIG || {
     productName: "School Operations & Management System",
     productShortName: "SOpsMS",
+    ventureLabel: "Venture Product HQ · PM / PO / BA Baseline",
     schoolName: "Reference Partner School",
     organizationName: "Edriot Labs",
-    version: "v0.1 (Full Product Baseline)",
-    status: "Active Product Specification — Pre-Engineering",
+    version: "v0.1 · Product & Governance Baseline",
+    status: "Stakeholder-Ready Product Baseline (Pre-Engineering)",
     lastUpdated: "December 2026",
-    referenceProfile: "Single Campus · Nursery to Class 8 · ~500 Learners",
-    tagline: "Phone-first, low-friction school operations designed around real-world workflows, explicit authority, and trustworthy records.",
+    referenceProfile: "1 Campus · Nursery to Class 8 · ~500 Learners",
+    tagline: "Phone-first, low-friction school operations designed around real-world school workflows, explicit authority, and trustworthy records.",
     artifacts: [
-      { id: "home", title: "Overview", shortTitle: "Overview", slug: "", category: "HQ" },
+      { id: "home", title: "Venture Overview", shortTitle: "Overview", slug: "", category: "HQ" },
       { id: "brd", title: "Business Requirements Document (BRD)", shortTitle: "1. BRD", slug: "brd/", category: "Strategy" },
       { id: "prd", title: "Product Requirements Document (PRD)", shortTitle: "2. PRD", slug: "prd/", category: "Strategy" },
       { id: "stakeholders", title: "Stakeholder & User Analysis", shortTitle: "3. Stakeholders", slug: "stakeholders/", category: "Discovery & UX" },
@@ -64,7 +65,8 @@
       <div class="brand-box">
         <span class="brand-code">${cfg.productShortName}</span>
         <h1 class="brand-title">${cfg.productName}</h1>
-        <p class="brand-sub">${cfg.version} · ${cfg.schoolName}</p>
+        <p class="brand-sub">${cfg.ventureLabel || cfg.version}</p>
+        <p class="brand-sub"><strong>School:</strong> ${cfg.schoolName}</p>
       </div>
       <nav aria-label="Product Artifacts">${navHtml}</nav>
     `;
@@ -77,7 +79,7 @@
         <button class="menu-btn" id="menu-toggle" aria-label="Toggle Menu">☰</button>
         <div class="breadcrumb">
           <a href="${rootHref}">${cfg.productShortName}</a>
-          ${pageId !== "home" ? ` / <strong>${currentArtifact.title}</strong>` : ` / <strong>Product HQ</strong>`}
+          ${pageId !== "home" ? ` / <strong>${currentArtifact.title}</strong>` : ` / <strong>Venture HQ</strong>`}
         </div>
       </div>
       <div class="meta-pill">${cfg.status}</div>
@@ -88,7 +90,7 @@
   if (footerEl) {
     footerEl.innerHTML = `
       <span><strong>${cfg.productName} (${cfg.productShortName})</strong> · ${cfg.organizationName}</span>
-      <span>Reference: ${cfg.schoolName} · Updated ${cfg.lastUpdated}</span>
+      <span>${cfg.partnerContext || ""} · Updated ${cfg.lastUpdated}</span>
     `;
   }
 
@@ -104,7 +106,6 @@
     }
   });
 
-  // Ensure asset links work on both root and subfolder pages
   document.querySelectorAll("link[rel='stylesheet']").forEach(link => {
     const href = link.getAttribute("href");
     if (href && href.startsWith("assets/") && isSubpage) {

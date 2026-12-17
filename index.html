@@ -14,54 +14,123 @@
 
       <main class="content">
         <section class="hero">
-          <span class="badge badge-blue">Product Specification HQ · Non-Technical</span>
+          <span class="badge badge-blue" data-config="ventureLabel">Venture Product HQ</span>
           <h1 data-config="productName">School Operations &amp; Management System</h1>
-          <p data-config="tagline"></p>
+          <p class="lead" data-config="tagline"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="brd/">1. Read Business Case (BRD)</a>
+            <a class="btn btn-secondary" href="prd/">2. Product Vision &amp; Scope (PRD)</a>
+            <a class="btn btn-secondary" href="process-models/">6. Lifecycle &amp; Flows</a>
+            <a class="btn btn-secondary" href="risks-assumptions/">12. Open Decisions &amp; Risks</a>
+          </div>
           <div class="doc-meta-grid">
-            <span><strong>Code / Alias:</strong> <span data-config="productShortName"></span></span>
+            <span><strong>Product Alias:</strong> <span data-config="productShortName"></span> (<span data-config="productCode"></span>)</span>
             <span><strong>Reference School:</strong> <span data-config="schoolName"></span></span>
             <span><strong>Profile:</strong> <span data-config="referenceProfile"></span></span>
-            <span><strong>Version:</strong> <span data-config="version"></span></span>
+            <span><strong>Baseline:</strong> <span data-config="version"></span></span>
           </div>
         </section>
 
-        <div class="callout callout-teal">
-          <strong>Document Layer Boundary:</strong> This site documents the <strong>complete Product, Business, Operations, UX, and Governance layer</strong>—from business justification through detailed use cases, business rules, and testable user stories. Engineering implementation details (code, database schemas, infrastructure) are intentionally excluded.
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">20 Areas</div>
+            <div class="stat-label">End-to-End School Lifecycle</div>
+            <div class="stat-note">SO-01 setup &amp; fees through SO-20 continuity</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">12 Artifacts</div>
+            <div class="stat-label">Full Product &amp; BA Suite</div>
+            <div class="stat-note">Strategy, UX, rules, stories, roadmap &amp; risks</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Phone-First</div>
+            <div class="stat-label">Point-of-Work Record Capture</div>
+            <div class="stat-note">Less paper re-entry &amp; WhatsApp group sprawl</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">Zero Code</div>
+            <div class="stat-label">Pre-Engineering Product Layer</div>
+            <div class="stat-note">Focused on workflows, rules &amp; validation</div>
+          </div>
         </div>
 
-        <h2>Confirmed Direction &amp; Scope Boundaries</h2>
+        <h2>How the Venture Operates (Visual Loop)</h2>
+        <div class="flow-strip">
+          <div class="flow-node">
+            <div class="flow-step">Step 01 · Ground</div>
+            <div class="flow-title">Real School Reality</div>
+            <p class="flow-desc">Model lean teams, multi-role staff, and temporary cover without forcing rigid corporate org charts.</p>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step">Step 02 · Capture Once</div>
+            <div class="flow-title">Mobile-Native Records</div>
+            <p class="flow-desc">Record attendance, homework, notices, and fee events once on a phone with smart defaults and clear states.</p>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step">Step 03 · Govern</div>
+            <div class="flow-title">Explicit Scope &amp; History</div>
+            <p class="flow-desc">Enforce role/scope checks, context switching, time-bounded delegations, and auditable corrections.</p>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step">Step 04 · Validate</div>
+            <div class="flow-title">Partner &amp; School Proof</div>
+            <p class="flow-desc">Measure task time, errors, missing records, and follow-up effort with our reference school and partner.</p>
+          </div>
+        </div>
+
+        <h2>Interactive Product Explainers for Stakeholders</h2>
+        <div class="explainer-box">
+          <div class="tab-row" role="tablist" aria-label="Interactive Product Concepts">
+            <button class="tab-btn active" data-tab="authority">Authority &amp; Delegation</button>
+            <button class="tab-btn" data-tab="overlap">Overlapping Roles (Teacher + Parent)</button>
+            <button class="tab-btn" data-tab="fees">Fee Trust &amp; Approvals</button>
+            <button class="tab-btn" data-tab="governance">Partner &amp; Readiness Rigor</button>
+          </div>
+          <div id="explainer-content" class="explainer-panel"></div>
+        </div>
+
+        <h2>Visual Lifecycle Overview</h2>
+        <div class="card" style="margin-bottom: 24px;">
+          <pre class="mermaid">
+flowchart LR
+  Setup[SO-01 Setup & Config] --> Enroll[SO-02–04 Enquiry, ID & Rosters]
+  Enroll --> Daily[SO-06–09 Attendance, Homework & Comms]
+  Daily --> AcadFee[SO-10–13 Academics & Student Fees]
+  AcadFee --> CareGov[SO-15–17 Support, Safeguards & Pulse]
+  CareGov --> RollExit[SO-18–20 Rollover, Exit & Continuity]
+          </pre>
+        </div>
+
+        <h2>Confirmed Scope vs. Deferred Boundaries</h2>
         <div class="grid-2">
           <div class="card">
-            <span class="badge badge-teal">In Scope — Product Baseline</span>
-            <h3>What This Product Covers</h3>
+            <span class="badge badge-teal">Confirmed Scope</span>
+            <h3>In Baseline</h3>
             <ul>
-              <li><strong>Phone-First Routine Ops:</strong> Create, update, find, and share records from a phone with minimal typing and duplicate entry.</li>
-              <li><strong>Real-World Roles &amp; Delegation:</strong> Separates person, account, role, scope, assignment, and temporary time-bounded delegation with full audit history.</li>
-              <li><strong>Multiple Overlapping Roles:</strong> One login for someone who is both a teacher and a guardian, with clean, switchable role contexts.</li>
-              <li><strong>Student Fee Operations:</strong> Fee structures, learner accounts, demands/invoices, concessions, receipts, dues, and guardian-facing status.</li>
-              <li><strong>20 Lifecycle Areas (SO-01 to SO-20):</strong> Setup, admissions, permanent Learner ID, attendance, homework, communications, assessments, results, support/safeguarding, rollover, and transfer/exit.</li>
-              <li><strong>School Autonomy &amp; Configurability:</strong> Built to fit small-to-medium schools without hard-coding org charts or requiring an IT department.</li>
+              <li><strong>Phone-First Routine Operations:</strong> Create, update, find, and share operational records from mobile devices.</li>
+              <li><strong>Identity, Roles &amp; Temporary Delegation:</strong> Separate person, account, role, scope, assignment, and time-bounded delegation with expiry/revocation and audit history.</li>
+              <li><strong>Overlapping Social Roles:</strong> One authenticated person with separate, switchable contexts (e.g., Teacher + Guardian).</li>
+              <li><strong>Student Fee Operations:</strong> Fee structures, learner accounts, demands/invoices, concessions, receipts, dues, reversals/adjustments, and guardian fee status.</li>
+              <li><strong>Full 20-Area Lifecycle &amp; School Autonomy:</strong> Configurable school setup, admissions, permanent Learner ID, daily workflows, rollover, transfer/exit, and school data control.</li>
             </ul>
           </div>
           <div class="card">
             <span class="badge badge-amber">Explicitly Deferred</span>
-            <h3>Outside Current Product Baseline</h3>
+            <h3>Outside Current Baseline</h3>
             <ul>
-              <li><strong>Broader Business Finance:</strong> Payroll, staff salaries, procurement, vendors, purchase orders, and general ledger accounting.</li>
-              <li><strong>Physical Enterprise Ops:</strong> Infrastructure, inventory, assets, facilities, maintenance, utilities, and transport fleet/routes.</li>
-              <li><strong>Advanced HR:</strong> Beyond staff identity, role assignments, temporary cover, and access lifecycle.</li>
-              <li><strong>Full Offline/Local Deployment:</strong> Distinct future track (though V0.1 still addresses unreliable connectivity and safe recovery).</li>
-              <li><strong>Advanced Learning &amp; Research:</strong> Loosely coupled learning/developmental profiling modules and Alliance-wide data exchanges.</li>
+              <li><strong>Broader Business Finance:</strong> Payroll, salaries, procurement, vendors, purchase orders, and general ledger accounting.</li>
+              <li><strong>Physical Enterprise Ops:</strong> Infrastructure, inventory, assets, maintenance, utilities, and transport fleet/routes.</li>
+              <li><strong>Extended HR &amp; Analytics:</strong> Advanced HR beyond identity/assignments/access lifecycle; deep developmental/learning profiling and research.</li>
+              <li><strong>Full Offline / Local Track &amp; Auto-Sharing:</strong> Full offline/local deployment is a separate track (while V0.1 handles spotty connectivity safely); cross-school data sharing is governed, never automatic.</li>
             </ul>
           </div>
         </div>
 
-        <h2>Product Artifact Library (All 12 Specifications)</h2>
-        <p style="color: var(--text-muted); margin-top: 0;">Each artifact is maintained as a standalone reference page. To prevent duplication, goals link directly to metrics, and user stories trace back to lifecycle areas (SO-01–SO-20) and business rules.</p>
+        <h2>Complete 12-Artifact Product Specification Suite</h2>
+        <p style="color: var(--text-muted); margin-top: 0;">Click any artifact to review the detailed specification. To avoid duplication, business goals link to PRD metrics, and user stories trace to lifecycle areas and rules.</p>
         <div class="grid-3" id="artifact-grid"></div>
 
         <h2>Cross-Functional Review Lenses</h2>
-        <p style="color: var(--text-muted); margin-top: 0;">Modeled specialist review responsibilities applied across every artifact in this specification suite.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -85,9 +154,11 @@
   <script>
     (function () {
       const cfg = window.SITE_CONFIG;
+
+      // Render 12 Artifact Cards
       const grid = document.getElementById("artifact-grid");
       cfg.artifacts.filter(a => a.id !== "home").forEach(item => {
-        const href = item.slug || (item.file ? item.file.replace(/\.html$/, "/") : "./");
+        const href = item.slug || "./";
         grid.innerHTML += `
           <a class="artifact-card" href="${href}">
             <div>
@@ -103,6 +174,7 @@
         `;
       });
 
+      // Render Review Lenses Table
       const tbody = document.getElementById("team-table-body");
       cfg.team.forEach(m => {
         tbody.innerHTML += `
@@ -113,7 +185,82 @@
           </tr>
         `;
       });
+
+      // Interactive Explainer Tabs
+      const EXPLAINERS = {
+        authority: {
+          title: "How Authority & Temporary Delegation Work Without Credential Sharing",
+          summary: "Instead of sharing logins or giving permanent super-access when someone is absent, the system separates who a person is from what they can do in a specific scope and time window.",
+          points: [
+            "<strong>Person &amp; Account:</strong> Each individual has their own authenticated account—never a shared password.",
+            "<strong>Role &amp; Scope:</strong> A role (e.g., Class Accountant or Substitute Attendance) only applies inside its assigned scope (e.g., Class 4 or one campus).",
+            "<strong>Time-Bounded Delegation:</strong> Principal/authorized grantor sets start, expiry (in school timezone), and optional limits; revoking or expiring removes effective access while keeping audit history intact."
+          ],
+          linkText: "Explore Use Case UC-01 & Business Rules →",
+          linkHref: "use-cases/"
+        },
+        overlap: {
+          title: "How Overlapping Roles (e.g., Teacher + Guardian) Stay Safe",
+          summary: "In real schools, a teacher or principal may also have a child enrolled at the same school. One login supports both—without blending data or creating accidental self-authority.",
+          points: [
+            "<strong>Visible Active Context:</strong> The active role and scope are clearly displayed so users know which hat they are wearing.",
+            "<strong>Strict Data Separation:</strong> Switching to a Guardian context exposes only authorized linked learners—never whole-class staff records.",
+            "<strong>No Privilege Leakage:</strong> Staff or admin authority never silently expands guardian access or approves personal requests."
+          ],
+          linkText: "Explore Stakeholder & Journey Models →",
+          linkHref: "stakeholders/"
+        },
+        fees: {
+          title: "How Student Fee Operations Protect Financial Trust",
+          summary: "Fee workflows balance fast daily collection and clear parent visibility with strict controls over concessions, refunds, and corrections.",
+          points: [
+            "<strong>Payment vs. Adjustment:</strong> Recording a payment and issuing a receipt is distinct from granting a concession, refund, or fee adjustment.",
+            "<strong>Approval Thresholds:</strong> Sensitive adjustments route for required approval rather than happening silently.",
+            "<strong>Traceable History:</strong> Corrections post traceable adjustments/reversals referencing the original transaction—never silently erasing financial history."
+          ],
+          linkText: "Explore Fee Use Case UC-04 & Rules →",
+          linkHref: "business-rules/"
+        },
+        governance: {
+          title: "How We Keep Partner & First-School Discovery Disciplined",
+          summary: "Rather than guessing requirements or pretending unverified assumptions are facts, every belief is tracked by evidence class and gated by a clear readiness standard.",
+          points: [
+            "<strong>Evidence Labels:</strong> Separates founder observations, working hypotheses, desk estimates, school-specific unknowns, usability tests, and legal/policy reviews.",
+            "<strong>Open Decisions Register (OQ-01–OQ-14):</strong> Tracks unresolved policy and workflow questions alongside their owners.",
+            "<strong>Release Readiness Standard:</strong> A workflow is not done just because a screen exists—it requires clear actors, rules, exceptions, audit history, phone testing, and acceptance criteria."
+          ],
+          linkText: "View Risks, Assumptions & Open Decisions →",
+          linkHref: "risks-assumptions/"
+        }
+      };
+
+      const panel = document.getElementById("explainer-content");
+      const buttons = document.querySelectorAll(".tab-btn");
+
+      function renderExplainer(key) {
+        const d = EXPLAINERS[key];
+        panel.innerHTML = `
+          <h3 style="margin-top:0;">${d.title}</h3>
+          <p style="color:var(--text-muted);margin-top:0;">${d.summary}</p>
+          <ul style="margin:10px 0 14px;">${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          <a class="btn btn-secondary" href="${d.linkHref}">${d.linkText}</a>
+        `;
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderExplainer(btn.dataset.tab);
+        });
+      });
+
+      renderExplainer("authority");
     })();
+  </script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral" });
   </script>
 </body>
 </html>
