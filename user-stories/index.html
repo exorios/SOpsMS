@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Stories &amp; Acceptance Criteria</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-page="user-stories">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-teal">Artifact 10 · Quality &amp; Delivery</span>
+          <h1>User Stories &amp; Acceptance Criteria</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> Product Owner / PM with Engineering &amp; QA</span>
+            <span><strong>Timing:</strong> Iterative during sprints / discovery baseline</span>
+            <span><strong>Traceable To:</strong> <a href="../process-models/">Process Models (SO-01–SO-20)</a> · <a href="../business-rules/">Business Rules</a> · <a href="../nfr/">NFRs</a></span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Discovery Baseline Note:</strong> Stories below represent the generic, school-retrofittable discovery backlog derived from the 20 lifecycle areas and cross-cutting quality expectations. <strong>Must / Should / Could</strong> tags are provisional discovery priorities (not yet a frozen build commitment), and configurable policies are set per school rather than hard-coded.
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="story-search" placeholder="Search by ID, role, story, or acceptance criteria..." aria-label="Search user stories" />
+          <select id="epic-filter" aria-label="Filter by Epic">
+            <option value="ALL">All Epics (A–M + NFR)</option>
+            <option value="Epic A">Epic A: School Setup &amp; Structure</option>
+            <option value="Epic B">Epic B: Identity, Roles &amp; Delegation</option>
+            <option value="Epic C">Epic C: Enquiry, Admission &amp; Guardians</option>
+            <option value="Epic D">Epic D: Class, Staff &amp; Timetable</option>
+            <option value="Epic E">Epic E: Daily Attendance</option>
+            <option value="Epic F">Epic F: Teaching &amp; Homework</option>
+            <option value="Epic G">Epic G: Guardian Communication</option>
+            <option value="Epic H">Epic H: Assessment &amp; Results</option>
+            <option value="Epic I">Epic I: Student Fee Operations</option>
+            <option value="Epic J">Epic J: Support, Incidents &amp; Safeguarding</option>
+            <option value="Epic K">Epic K: Reporting &amp; Oversight</option>
+            <option value="Epic L">Epic L: Year Rollover &amp; Exit</option>
+            <option value="Epic M">Epic M: System Continuity &amp; Admin</option>
+            <option value="NFR">Cross-Cutting NFR Stories</option>
+          </select>
+          <select id="priority-filter" aria-label="Filter by Priority">
+            <option value="ALL">All Priorities</option>
+            <option value="Must">Must</option>
+            <option value="Should">Should</option>
+            <option value="Could">Could</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Epic</th>
+                <th>Priority</th>
+                <th>User Story</th>
+                <th>Acceptance Criteria</th>
+              </tr>
+            </thead>
+            <tbody id="stories-tbody"></tbody>
+          </table>
+        </div>
+
+        <h2>Reusable Workflow Patterns Across Stories</h2>
+        <ul>
+          <li><strong>Create → Review → Approve → Publish:</strong> Notices, results, configuration changes, and selected requests.</li>
+          <li><strong>Assign → Perform → Submit → Verify:</strong> Attendance, homework review, data collection, and routine admin tasks.</li>
+          <li><strong>Request → Authorize → Execute → Reconcile:</strong> Fee concessions, refunds, and financial corrections.</li>
+          <li><strong>Record → Notify → Follow Up → Close:</strong> Absence follow-up, guardian queries, and learner support/incidents.</li>
+          <li><strong>Grant → Use → Expire/Revoke → Audit:</strong> Temporary role delegation and substitute cover.</li>
+          <li><strong>Configure → Apply to Cohort/Cycle:</strong> Fee plans, timetables, assessments, and recurring cycles.</li>
+          <li><strong>Transfer → Hand Over → Preserve History → Close Affiliation:</strong> Staff role changes/exits and learner transfers/withdrawals.</li>
+        </ul>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/nav.js"></script>
+  <script>
+    (function () {
+      const STORIES = [
+        // Epic A
+        { id: "US-SET-01", epic: "Epic A", pri: "Must", story: "As a school owner or principal, I want to create and maintain my school's profile so that the system reflects the correct institution.", ac: "School name, contact details, and basic identity can be entered and edited by authorized users; changes are recorded; users cannot access another school's records." },
+        { id: "US-SET-02", epic: "Epic A", pri: "Must", story: "As a school administrator, I want to configure one or more campuses so that the system can represent a single-campus or multi-campus school.", ac: "A school can operate with one campus without unnecessary setup; additional campuses can be added; campus-scoped users and records remain within authorized scope." },
+        { id: "US-SET-03", epic: "Epic A", pri: "Must", story: "As an authorized administrator, I want to define academic years, terms, and school dates so that operations follow our calendar.", ac: "Dates and labels are configurable; overlapping or invalid date ranges are flagged; historical years remain available and are not silently overwritten." },
+        { id: "US-SET-04", epic: "Epic A", pri: "Must", story: "As an authorized administrator, I want to configure grades, classes, sections, and subjects so that the system fits our academic structure.", ac: "School can create, rename, activate, and close structures; historical records retain the structure applicable at the time; no assumption that every grade has identical sections or subjects." },
+        { id: "US-SET-05", epic: "Epic A", pri: "Should", story: "As a principal, I want to configure the school's operational rules and defaults so that the product can fit our policies.", ac: "Configurable options are clearly distinguished from fixed system rules; changes show who changed them and when; changes have effective dates where historical records could be affected." },
+        { id: "US-SET-06", epic: "Epic A", pri: "Should", story: "As a school administrator, I want to import or enter existing learner, staff, and class lists so that onboarding does not require recreating every record manually.", ac: "Supported import template is documented; invalid rows are identified; duplicate candidates are flagged for review; import preview and confirmation are available; failed rows do not corrupt valid records." },
+
+        // Epic B
+        { id: "US-IAM-01", epic: "Epic B", pri: "Must", story: "As a staff member or guardian, I want my own account so that actions and records are attributable to me rather than a shared login.", ac: "Each person authenticates through an individual account; account recovery is available; shared accounts are not required for ordinary workflows." },
+        { id: "US-IAM-02", epic: "Epic B", pri: "Must", story: "As a school administrator, I want to create, invite, activate, suspend, and deactivate user accounts so that access follows real school membership.", ac: "Invitations have a clear status; suspended/deactivated accounts cannot start new sessions or perform protected actions; existing records remain attributable to the person." },
+        { id: "US-IAM-03", epic: "Epic B", pri: "Must", story: "As an authorized administrator, I want to assign more than one role to a person so that the system reflects overlapping responsibilities in small schools.", ac: "A person can hold multiple simultaneous roles; each role has an explicit scope; changing one role does not unintentionally remove another." },
+        { id: "US-IAM-04", epic: "Epic B", pri: "Must", story: "As a user with multiple authorized roles, I want to switch between role contexts so that I can perform each responsibility without mixing information.", ac: "Active context is clearly visible; switching does not require a second account; available actions and data change with selected context; system never grants access merely because a user changes visible context." },
+        { id: "US-IAM-05", epic: "Epic B", pri: "Must", story: "As a principal or authorized administrator, I want to delegate a role to a staff member for a defined scope and time so that temporary cover is simple to arrange.", ac: "Grantor selects recipient, role, scope, start, and expiry; system shows permissions before confirmation; grant is recorded; access becomes effective only during the valid period." },
+        { id: "US-IAM-06", epic: "Epic B", pri: "Must", story: "As a principal, I want to revoke a delegation before its expiry so that temporary authority can be withdrawn immediately when circumstances change.", ac: "Revocation stops new protected actions promptly; saved records remain intact; revocation actor/time are recorded; recipient receives a clear status explanation." },
+        { id: "US-IAM-07", epic: "Epic B", pri: "Must", story: "As a principal, I want to review active, upcoming, expired, and revoked delegations so that I can understand who currently has temporary authority.", ac: "Searchable delegation register shows recipient, grantor, role, scope, start/end, and status; filters support class/campus/role; expired grants are not shown as active." },
+        { id: "US-IAM-08", epic: "Epic B", pri: "Must", story: "As a school administrator, I want permissions to be limited by role and scope so that a class-level responsibility does not automatically expose whole-school records.", ac: "Access checks apply to both actions and records; class-scoped users cannot access unrelated classes; unauthorized attempts are denied and auditable." },
+        { id: "US-IAM-09", epic: "Epic B", pri: "Should", story: "As a principal, I want sensitive actions to require an additional approval where school policy demands it so that high-impact actions are controlled.", ac: "School can define approval requirements for selected actions; requester and approver are distinct where required; action remains pending until approval; rejection records a reason." },
+        { id: "US-IAM-10", epic: "Epic B", pri: "Should", story: "As an administrator, I want staff role assignments and delegations to end or be reviewed when a staff member leaves or changes position so that obsolete access does not remain active.", ac: "Ending staff membership triggers review/suspension of assigned roles and active delegations; historical actions remain attributed; reassignment of pending work is supported." },
+        { id: "US-IAM-11", epic: "Epic B", pri: "Should", story: "As a person who is both a guardian and a staff member, I want one identity with separate authorized contexts so that my family access and work access remain distinct.", ac: "Guardian and staff contexts are separately selectable; each exposes only its authorized data; no staff privilege leaks into guardian view or vice versa." },
+        { id: "US-IAM-12", epic: "Epic B", pri: "Could", story: "As a school administrator, I want to review and resolve duplicate person profiles so that one person is not represented by multiple conflicting identities.", ac: "Potential duplicates are flagged, not auto-merged; authorized review is required; merge/link action preserves history and audit trail." },
+
+        // Epic C
+        { id: "US-ADM-01", epic: "Epic C", pri: "Must", story: "As an admissions staff member, I want to record a prospective learner enquiry so that the school can follow up without losing details.", ac: "Enquiry captures configurable minimum details and contact channel; status and follow-up owner can be recorded; enquiry is not automatically treated as an enrolled learner." },
+        { id: "US-ADM-02", epic: "Epic C", pri: "Should", story: "As admissions staff, I want to track an application through configurable stages so that I can see what is pending and what decision was made.", ac: "Stages and required information can be configured; incomplete applications are visible; decision and date are recorded; withdrawn/rejected applications remain distinguishable from enrolled learners." },
+        { id: "US-ADM-03", epic: "Epic C", pri: "Must", story: "As an administrator, I want to create or match a learner's permanent Learner ID at enrolment so that the learner's identity is not tied to one school.", ac: "Existing learner identity can be matched through a controlled process; new ID is created when appropriate; school affiliation is a separate dated record; duplicate IDs are prevented." },
+        { id: "US-ADM-04", epic: "Epic C", pri: "Must", story: "As an administrator, I want to link one or more verified guardians to a learner so that authorized adults can receive relevant information.", ac: "Multiple guardian relationships are supported; each relationship has its own contact and authority status; access is not inferred from matching surname or phone number alone." },
+        { id: "US-ADM-05", epic: "Epic C", pri: "Must", story: "As an authorized guardian, I want to view and maintain permitted contact information so that the school can reach the right people.", ac: "Guardian can submit permitted updates; sensitive relationship/authority changes require school review; change history is retained; guardian cannot alter another guardian's access without authority." },
+        { id: "US-ADM-06", epic: "Epic C", pri: "Should", story: "As an administrator, I want to record guardian authority changes or restrictions so that access reflects verified circumstances.", ac: "Former access can be revoked; new authority can be recorded with effective date and verification status; restricted cases are visible only to authorized staff; changes are audited." },
+        { id: "US-ADM-07", epic: "Epic C", pri: "Must", story: "As an administrator, I want to enrol a learner into an academic year, grade, and section so that the learner appears in the correct operational lists.", ac: "Enrolment has effective dates and status; class/section is selected from configured structures; historical enrolment is preserved; learner can be active without requiring every optional field." },
+        { id: "US-ADM-08", epic: "Epic C", pri: "Should", story: "As admissions staff, I want to track required documents and outstanding enrolment steps so that incomplete files are visible.", ac: "Configurable checklist supports required/optional items; missing items can be followed up; access to uploaded documents is permission-controlled." },
+
+        // Epic D
+        { id: "US-ORG-01", epic: "Epic D", pri: "Must", story: "As a principal or academic administrator, I want to assign learners to classes and sections so that class rosters are accurate.", ac: "Learner can be moved with an effective date; prior membership remains in history; class lists update for future operations." },
+        { id: "US-ORG-02", epic: "Epic D", pri: "Must", story: "As a principal, I want to assign class teachers and subject teachers so that staff know which classes they are responsible for.", ac: "One or more staff can be assigned by school configuration; assignments have effective dates; changes do not rewrite historical teaching or attendance records." },
+        { id: "US-ORG-03", epic: "Epic D", pri: "Should", story: "As an administrator, I want to maintain a timetable or recurring schedule where the school uses one so that teachers can see their assigned periods.", ac: "Timetable is configurable by school; changes can be effective-dated; schools without period-based timetables can use simpler daily/class structures." },
+        { id: "US-ORG-04", epic: "Epic D", pri: "Must", story: "As a principal, I want to assign temporary substitute coverage so that classes remain operational when a teacher is absent.", ac: "Substitute is linked to relevant class/subject and time period; scope and expiry are explicit; actions are attributed to substitute; normal assignment remains intact." },
+        { id: "US-ORG-05", epic: "Epic D", pri: "Should", story: "As a principal or administrator, I want to see unassigned classes, subjects, or uncovered periods so that staffing gaps are visible.", ac: "View highlights missing assignments and date ranges; filters by grade/campus; users only see staff information within their authority." },
+
+        // Epic E
+        { id: "US-ATT-01", epic: "Epic E", pri: "Must", story: "As a teacher or authorized attendance taker, I want to open the correct class roster for a date/session so that I can record attendance quickly.", ac: "Default class/date/session is relevant to user's assignment; context is visible and changeable within permission; roster reflects current effective membership." },
+        { id: "US-ATT-02", epic: "Epic E", pri: "Must", story: "As a teacher, I want to mark attendance for the class in one quick workflow so that I do not need to update a paper register and then re-enter it.", ac: "Common statuses can be applied quickly; bulk actions are supported with individual exceptions; submission confirms date, class, and session; duplicate submission is handled safely." },
+        { id: "US-ATT-03", epic: "Epic E", pri: "Must", story: "As an authorized staff member, I want to record late arrival, early departure, or approved leave so that attendance reflects more than present/absent.", ac: "School can configure relevant statuses; time/reason can be captured where required; status is reflected in appropriate summaries." },
+        { id: "US-ATT-04", epic: "Epic E", pri: "Must", story: "As an administrator, I want to correct an attendance entry with a reason so that genuine mistakes can be fixed without erasing history.", ac: "Correction permission is defined; original and corrected values, actor, time, and reason are retained; correction appears in audit history." },
+        { id: "US-ATT-05", epic: "Epic E", pri: "Should", story: "As a guardian, I want to receive an attendance notification when school policy calls for it so that I know my child's presence status.", ac: "Notification uses verified guardian links and configured rules; duplicate/unnecessary messages are avoided; delivery failure is visible to authorized staff." },
+        { id: "US-ATT-06", epic: "Epic E", pri: "Should", story: "As an administrator, I want to see classes with missing attendance submissions so that the school can follow up before the day ends.", ac: "Dashboard identifies missing class/session submissions; authorized staff can remind or reassign attendance responsibility; completed submissions leave pending queue." },
+        { id: "US-ATT-07", epic: "Epic E", pri: "Could", story: "As a school administrator, I want to record staff attendance where the school chooses to manage it in the platform so that staff presence is tracked alongside school operations.", ac: "Staff attendance is a separate record family; applicable staff and statuses are configurable; learner attendance permissions do not automatically grant staff attendance access." },
+
+        // Epic F
+        { id: "US-LRN-01", epic: "Epic F", pri: "Should", story: "As a teacher, I want to record the topic or lesson covered so that I can maintain a simple class diary where the school finds it useful.", ac: "Teacher selects assigned class/subject/date; entry can be brief; school can make this optional or configure its use; historical entries remain searchable." },
+        { id: "US-HW-01", epic: "Epic F", pri: "Must", story: "As a teacher, I want to assign homework to a class, group, or individual learner so that instructions are available to intended learners and guardians.", ac: "Assignment has subject/context, instructions, and optional due date/resource; audience is explicit; wrong-class publication can be cancelled/corrected with history." },
+        { id: "US-HW-02", epic: "Epic F", pri: "Must", story: "As a teacher, I want to view homework I have assigned so that I can track what is due and what needs follow-up.", ac: "List supports date, class, subject, and status filters; cancelled/edited assignments are clearly marked; teacher sees only authorized classes." },
+        { id: "US-HW-03", epic: "Epic F", pri: "Should", story: "As a learner or guardian, I want to view current and upcoming homework so that I know what work is expected.", ac: "View is limited to linked learner(s); assignment and due date are clear; old/cancelled work is distinguished." },
+        { id: "US-HW-04", epic: "Epic F", pri: "Should", story: "As a teacher, I want to record completion, submission, or review status so that I can follow up without maintaining a separate list.", ac: "School can choose which statuses it uses; assigned/viewed/submitted/completed/reviewed are distinct; teacher can update status for authorized learners." },
+        { id: "US-HW-05", epic: "Epic F", pri: "Could", story: "As a learner or guardian, I want to submit a photo/file or completion note where the school uses digital submission so that work can be shared without paper handover.", ac: "Allowed file types/size are clear; submission links to learner and assignment; resubmission rules are configurable; paper/offline completion can still be recorded by teacher." },
+        { id: "US-HW-06", epic: "Epic F", pri: "Should", story: "As a teacher, I want to give brief feedback on submitted or completed work so that the learner knows the next step.", ac: "Feedback is linked to relevant assignment/learner; visibility is defined; teacher can correct feedback through a traceable process." },
+
+        // Epic G
+        { id: "US-COM-01", epic: "Epic G", pri: "Must", story: "As an authorized school staff member, I want to send a notice to a selected audience so that information reaches the right people.", ac: "Audience can be configured by school, campus, grade, class, staff, or guardian group; sender sees audience before publishing; unauthorized audiences cannot be selected." },
+        { id: "US-COM-02", epic: "Epic G", pri: "Must", story: "As a guardian, I want to receive school notices relevant to my linked learner(s) so that I do not need to depend solely on informal messaging groups.", ac: "Notices appear in guardian context; relevant learner/class association is shown; school-wide and class-specific notices are distinguishable." },
+        { id: "US-COM-03", epic: "Epic G", pri: "Should", story: "As an authorized staff member, I want to send a private learner-specific message or query to a guardian so that sensitive matters are not posted to a group.", ac: "Message is restricted to authorized participants; recipient identity is verified; message history is retained according to school policy." },
+        { id: "US-COM-04", epic: "Epic G", pri: "Should", story: "As a guardian, I want to raise a query and see whether it is pending or answered so that communication does not disappear in an untracked chat.", ac: "Query has category, status, and responsible team/person; guardian can see progress appropriate to their relationship; closure can include a response." },
+        { id: "US-COM-05", epic: "Epic G", pri: "Should", story: "As an administrator, I want to schedule or publish calendar events and school closures so that families and staff can plan.", ac: "Event has date/time, audience, and status; updates/cancellations are communicated; school calendar remains configurable." },
+        { id: "US-COM-06", epic: "Epic G", pri: "Could", story: "As a school administrator, I want to see whether important notices were delivered or acknowledged so that I can follow up when required.", ac: "Delivery and acknowledgement are separate statuses; only selected notices require acknowledgement; failure states are visible without claiming a message was read when it was not." },
+
+        // Epic H
+        { id: "US-ACA-01", epic: "Epic H", pri: "Must", story: "As an academic administrator, I want to configure assessment cycles and types so that the system fits our school calendar and grading practices.", ac: "Assessment types, dates, and applicable classes/subjects are configurable; historical assessment definitions remain linked to results already recorded." },
+        { id: "US-ACA-02", epic: "Epic H", pri: "Must", story: "As a teacher, I want to enter or update marks/grades for my assigned learners so that results are recorded in one place.", ac: "Teacher sees only assigned class/subject scope; valid ranges and missing values are handled; changes before and after submission follow defined states." },
+        { id: "US-ACA-03", epic: "Epic H", pri: "Should", story: "As an academic lead, I want to review incomplete or unusual assessment entries so that errors are caught before results are released.", ac: "Missing entries and configured anomalies are flagged; reviewer can return entries for correction; review status and actor are recorded." },
+        { id: "US-ACA-04", epic: "Epic H", pri: "Must", story: "As an authorized approver, I want to approve and publish results so that guardians see checked information rather than unreviewed drafts.", ac: "Results have draft/submitted/approved/published states; only authorized users publish; publication time/version is retained." },
+        { id: "US-ACA-05", epic: "Epic H", pri: "Should", story: "As a guardian, I want to view my learner's published results so that I can understand the school's formal assessment record.", ac: "Guardian sees only authorized linked learner results; unpublished results are not exposed; corrected results show updated status/version." },
+        { id: "US-ACA-06", epic: "Epic H", pri: "Should", story: "As an administrator, I want to generate a learner report or class result summary so that the school can communicate results in its chosen format.", ac: "Output follows configured school grading/report format; report identifies academic year/assessment; export/print is available where required." },
+        { id: "US-ACA-07", epic: "Epic H", pri: "Should", story: "As a teacher or authorized staff member, I want to record factual progress observations and follow-up actions so that academic support is not reduced to marks alone.", ac: "Notes have author, date, context, and visibility; sensitive categories are restricted; observations can be corrected or contested through a defined process; no automatic diagnosis or permanent label is created." },
+
+        // Epic I
+        { id: "US-FEE-01", epic: "Epic I", pri: "Must", story: "As an authorized finance administrator, I want to configure fee heads and fee structures so that the system reflects the school's charging model.", ac: "Fee items, amounts, frequency, and effective academic period are configurable; historical structures remain preserved; changes require appropriate authority." },
+        { id: "US-FEE-02", epic: "Epic I", pri: "Must", story: "As an authorized finance administrator, I want to assign a fee plan to a learner or defined learner group so that each learner is billed correctly.", ac: "Applicable plan and effective date are visible; exceptions can be assigned individually; changes do not silently rewrite issued demands or past receipts." },
+        { id: "US-FEE-03", epic: "Epic I", pri: "Must", story: "As an accountant, I want to generate fee demands/invoices for the relevant period so that guardians know what is due and when.", ac: "Demand identifies learner, period, items, due date, and amount; duplicate generation is prevented or flagged; issued demand can be corrected through a traceable process." },
+        { id: "US-FEE-04", epic: "Epic I", pri: "Must", story: "As an accountant, I want to record full or partial payments and issue receipts so that collections are accurately reflected.", ac: "Payment records amount, date, method, and recorder; receipt has a unique identifier; partial payments update balance correctly; duplicate submission is prevented." },
+        { id: "US-FEE-05", epic: "Epic I", pri: "Must", story: "As a guardian, I want to view my learner's fee demands, receipts, and outstanding balance so that I can understand the account.", ac: "Guardian sees only linked learner accounts they are authorized for; paid, partial, and overdue statuses are distinct; receipt details are accessible." },
+        { id: "US-FEE-06", epic: "Epic I", pri: "Must", story: "As an authorized approver, I want to approve concessions, scholarships, or discounts so that fee adjustments follow school policy.", ac: "Request records reason, amount/type, requester, and approver; configured approval thresholds are enforced; approved adjustment appears in learner ledger with history." },
+        { id: "US-FEE-07", epic: "Epic I", pri: "Should", story: "As an accountant, I want to manage arrears and follow-up status so that outstanding balances are not tracked only in notebooks or memory.", ac: "Outstanding amounts can be filtered by period/class/learner; follow-up status and next action can be recorded; sensitive financial details are scope-limited." },
+        { id: "US-FEE-08", epic: "Epic I", pri: "Should", story: "As an authorized finance user, I want to record reversals, refunds, and corrections without deleting original transactions so that financial history remains trustworthy.", ac: "Reversal/adjustment references original transaction; reason and approval are recorded; balance is recalculated transparently; receipt history remains traceable." },
+        { id: "US-FEE-09", epic: "Epic I", pri: "Should", story: "As a principal, I want to view fee collection summaries so that I can monitor expected, collected, and outstanding amounts.", ac: "Summary filters by date/period/class/campus; totals reconcile to underlying transactions; access is limited to authorized roles." },
+        { id: "US-FEE-10", epic: "Epic I", pri: "Could", story: "As an accountant, I want to import or reconcile payment records from supported external channels so that I can reduce manual matching.", ac: "Imported records are previewed; unmatched/duplicate payments are flagged; no payment is silently posted without defined confirmation." },
+
+        // Epic J
+        { id: "US-SUP-01", epic: "Epic J", pri: "Should", story: "As an authorized teacher or staff member, I want to record a factual learner concern and assign follow-up so that important issues are not lost.", ac: "Record includes date, context, author, and next action; visibility is classified; follow-up has owner/status; wording distinguishes observation from interpretation." },
+        { id: "US-SUP-02", epic: "Epic J", pri: "Should", story: "As a designated authorized lead, I want to manage restricted incident or safeguarding records so that sensitive matters are handled on a need-to-know basis.", ac: "Only designated roles can access; access and changes are audited; report, allegation, observation, and confirmed finding are distinguished; local policy/legal review is required before launch." },
+        { id: "US-SUP-03", epic: "Epic J", pri: "Should", story: "As an authorized staff member, I want to hand over an open support action when responsibilities change so that a learner is not left without follow-up.", ac: "Pending actions can be reassigned; handover records from/to, date, and reason; restricted access is preserved." },
+        { id: "US-SUP-04", epic: "Epic J", pri: "Could", story: "As an authorized guardian, I want to receive an appropriate update on a support matter when school policy allows it so that communication is timely and responsible.", ac: "Recipient authority is checked; message content is selected by authorized staff; restricted internal notes are not exposed automatically." },
+
+        // Epic K
+        { id: "US-REP-01", epic: "Epic K", pri: "Must", story: "As a principal, I want a daily overview of key school operations so that I can see what needs attention without asking multiple people.", ac: "Overview shows configurable indicators such as attendance completion, absences, pending approvals, and urgent follow-ups; each item links to an authorized detail view." },
+        { id: "US-REP-02", epic: "Epic K", pri: "Must", story: "As a principal or administrator, I want to view attendance summaries by date, class, and learner so that patterns and missing records are visible.", ac: "Filters work within permissions; totals match underlying records; corrected entries are reflected with traceability." },
+        { id: "US-REP-03", epic: "Epic K", pri: "Must", story: "As an accountant or principal with authority, I want fee collection and arrears reports so that financial follow-up is based on current records.", ac: "Totals can be filtered by period/class/campus; role permissions apply; figures can be traced to learner ledgers and transactions." },
+        { id: "US-REP-04", epic: "Epic K", pri: "Should", story: "As an administrator, I want a work queue of pending tasks and approvals so that routine operations do not depend on memory.", ac: "Queue shows owner, due date/status, and next action; overdue items can be filtered; users see only tasks within their authority." },
+        { id: "US-REP-05", epic: "Epic K", pri: "Should", story: "As a principal, I want to see active temporary delegations and uncovered responsibilities so that staffing gaps and temporary access are visible.", ac: "Report identifies current grants and expiry; expired grants are excluded from active count; gaps can be assigned or delegated by an authorized person." },
+        { id: "US-REP-06", epic: "Epic K", pri: "Should", story: "As a school administrator, I want to export or print selected reports so that I can meet legitimate external or internal reporting needs.", ac: "Export respects current filters and permissions; export is logged for sensitive records; generated report identifies its date/range and school context." },
+
+        // Epic L
+        { id: "US-LIFE-01", epic: "Epic L", pri: "Must", story: "As an administrator, I want to promote or reallocate learners at year end so that next year's classes can be prepared without losing history.", ac: "Promotion decisions are recorded; new-year class assignment is separate from prior-year placement; repeat/hold/transfer cases are supported." },
+        { id: "US-LIFE-02", epic: "Epic L", pri: "Must", story: "As an administrator, I want to transfer or withdraw a learner with an effective date so that the school's active roster remains accurate.", ac: "Exit status/date is recorded; active class lists update; historical attendance/results/fees remain governed by retention rules; exit is not equivalent to deletion." },
+        { id: "US-LIFE-03", epic: "Epic L", pri: "Should", story: "As an authorized guardian, I want to request or receive permitted learner records during transfer so that continuity between schools is possible.", ac: "Request and recipient authority are checked; shareable records are selected under policy; disclosure is logged; restricted records are not automatically included." },
+        { id: "US-LIFE-04", epic: "Epic L", pri: "Should", story: "As an administrator, I want to close an academic year and open the next one through a guided checklist so that rollover is consistent.", ac: "Checklist identifies incomplete results, attendance, fee, and placement tasks; closure does not erase or overwrite prior-year records; reopening requires authorized action and audit." },
+        { id: "US-LIFE-05", epic: "Epic L", pri: "Could", story: "As an authorized administrator, I want to archive inactive records according to school retention policy so that historical information remains available without cluttering active workflows.", ac: "Archived status is distinguishable from deletion; retention settings are explicit; restoration is controlled and audited." },
+
+        // Epic M
+        { id: "US-SYS-01", epic: "Epic M", pri: "Must", story: "As a principal or school administrator, I want to see and manage active users and their access so that school authority remains understandable.", ac: "User list shows account status and role assignments; access changes are audited; principal can review active users without needing technical database credentials." },
+        { id: "US-SYS-02", epic: "Epic M", pri: "Must", story: "As an authorized administrator, I want an audit history for important changes and transactions so that the school can investigate mistakes and handovers.", ac: "Audit identifies actor, action, timestamp, target record, and relevant before/after values; users cannot alter audit history through ordinary workflows." },
+        { id: "US-SYS-03", epic: "Epic M", pri: "Should", story: "As a school administrator, I want to record a support or service issue so that unresolved operational problems have an owner and status.", ac: "Issue has category, impact, reporter, owner, and status; updates are traceable; closure can record resolution." },
+        { id: "US-SYS-04", epic: "Epic M", pri: "Should", story: "As a principal or successor administrator, I want a controlled handover of school administration when leadership changes so that access and responsibilities continue safely.", ac: "New authority is verified and activated; former authority is reviewed/revoked as appropriate; open tasks, delegations, and approvals are reviewed; history remains intact." },
+        { id: "US-SYS-05", epic: "Epic M", pri: "Should", story: "As a user, I want to recover access after losing a phone or credentials so that I can resume work without sharing another person's account.", ac: "Recovery verifies identity through an approved method; lost sessions can be revoked; recovery is audited; account recovery does not bypass role authorization." },
+        { id: "US-SYS-06", epic: "Epic M", pri: "Should", story: "As a user, I want clear save, sync, and submission states so that I know whether my work reached the school record.", ac: "Draft/saved/submitted/synced states are distinguishable; retries do not create duplicate transactions; conflicts are surfaced for resolution." },
+        { id: "US-SYS-07", epic: "Epic M", pri: "Could", story: "As a school owner, I want to export school records in a documented format so that I retain practical control and can transition service providers if needed.", ac: "Export is permission-controlled and logged; data is organized and documented; export includes relevant relationships and history subject to policy and law." },
+
+        // NFR Stories
+        { id: "NFR-01", epic: "NFR", pri: "Must", story: "As a teacher using a phone, I want common daily tasks to be quick and readable so that the system saves time rather than adding work.", ac: "Core flows are usable on common phone screen sizes; task time and error rate are tested with representative staff; no essential action requires a desktop-only layout." },
+        { id: "NFR-02", epic: "NFR", pri: "Must", story: "As a school, I want my records isolated from other schools so that school data is not visible across tenants.", ac: "Authorization is enforced server-side; changing client-side identifiers cannot expose another school's records; automated isolation tests cover key record families." },
+        { id: "NFR-03", epic: "NFR", pri: "Must", story: "As a user, I want the app to show the active school, campus, class, and role context so that I can detect mistakes before submitting.", ac: "Context appears on key workflows; high-impact actions confirm target record/scope; switching context refreshes available data." },
+        { id: "NFR-04", epic: "NFR", pri: "Must", story: "As a user, I want the app to handle interrupted connectivity safely so that work is not silently lost or duplicated.", ac: "Save/sync state is visible; retry is idempotent for transactions; unsynced work is identifiable; conflict resolution is explicit." },
+        { id: "NFR-05", epic: "NFR", pri: "Must", story: "As a school, I want sensitive records protected according to role and purpose so that personal, financial, and restricted information is not overexposed.", ac: "Least-privilege access applies to views, search, exports, and notifications; access is audited for sensitive records; permission tests cover overlapping roles." },
+        { id: "NFR-06", epic: "NFR", pri: "Should", story: "As a school, I want configurable language and date/number formats so that the product can be adapted to local contexts.", ac: "Labels and formats can be localized without changing record meaning; date/time uses school timezone; currency and numbering formats are configurable." },
+        { id: "NFR-07", epic: "NFR", pri: "Should", story: "As an administrator, I want important actions to be recoverable or correctable so that mistakes do not require hidden database edits.", ac: "Supported corrections use explicit workflows; original values/history are retained where appropriate; irreversible actions are clearly identified and confirmed." },
+        { id: "NFR-08", epic: "NFR", pri: "Should", story: "As a school, I want reports and lists to remain usable as records grow so that normal operations do not become slow or unwieldy.", ac: "Common lists support search/filter/pagination; representative data volumes are tested; user-facing loading and failure states are clear." },
+        { id: "NFR-09", epic: "NFR", pri: "Should", story: "As a school, I want a practical onboarding and handover experience so that the product does not depend on a permanent external IT person.", ac: "School admin can manage routine users/configuration; help and recovery paths are documented; technical support access is separate, authorized, and reviewable." }
+      ];
+
+      const tbody = document.getElementById("stories-tbody");
+      const searchEl = document.getElementById("story-search");
+      const epicEl = document.getElementById("epic-filter");
+      const priEl = document.getElementById("priority-filter");
+
+      function badgeClass(pri) {
+        if (pri === "Must") return "badge-red";
+        if (pri === "Should") return "badge-amber";
+        return "badge-gray";
+      }
+
+      function render() {
+        const q = (searchEl.value || "").toLowerCase().trim();
+        const ep = epicEl.value;
+        const pr = priEl.value;
+
+        const filtered = STORIES.filter(s => {
+          if (ep !== "ALL" && s.epic !== ep) return false;
+          if (pr !== "ALL" && s.pri !== pr) return false;
+          if (!q) return true;
+          return (
+            s.id.toLowerCase().includes(q) ||
+            s.epic.toLowerCase().includes(q) ||
+            s.story.toLowerCase().includes(q) ||
+            s.ac.toLowerCase().includes(q)
+          );
+        });
+
+        tbody.innerHTML = filtered.map(s => `
+          <tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.epic}</td>
+            <td><span class="badge ${badgeClass(s.pri)}">${s.pri}</span></td>
+            <td>${s.story}</td>
+            <td>${s.ac}</td>
+          </tr>
+        `).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No matching stories found.</td></tr>`;
+      }
+
+      searchEl.addEventListener("input", render);
+      epicEl.addEventListener("change", render);
+      priEl.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

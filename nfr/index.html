@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Non-Functional Requirements</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-page="nfr">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-teal">Artifact 09 · Quality &amp; Delivery</span>
+          <h1>Non-Functional Requirements (NFRs)</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> Architect / Security / SRE / PM</span>
+            <span><strong>Timing:</strong> Alongside functional specs</span>
+            <span><strong>Linked To:</strong> <a href="../functional-requirements/">Functional Reqs</a> · <a href="../business-rules/">Business Rules</a> · <a href="../user-stories/">User Stories</a></span>
+          </div>
+        </div>
+
+        <p>Non-functional requirements define product quality expectations, safety boundaries, and operational resilience for <span data-config="productShortName"></span>—expressed at the product/experience/governance level without locking into engineering implementation details.</p>
+
+        <h2>1. Core Quality Attributes &amp; Product Expectations</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NFR ID</th>
+                <th>Quality Area</th>
+                <th>Product Expectation &amp; Behavior</th>
+                <th>Validation / Verification Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NFR-01</strong></td>
+                <td>Phone-First Usability &amp; Speed</td>
+                <td>Common daily workflows (such as marking class attendance, checking homework, or viewing notices) are quick, clear, and readable on everyday phone screens with smart defaults, bulk actions, low typing burden, and clear confirmations—never requiring a desktop-only layout.</td>
+                <td>Time real staff performing tasks on phones (including low-cost Android screens) and measure error/correction rates.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-02</strong></td>
+                <td>Single-School Data Isolation</td>
+                <td>Each school's records remain strictly isolated from other schools; changing client-side parameters or identifiers cannot expose another school's data.</td>
+                <td>Verify strict tenant boundary rules across record families and permission scenarios.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-03</strong></td>
+                <td>Visible Context &amp; Safe Switching</td>
+                <td>Active school, campus, class, learner, and role context is clearly visible on key workflows and high-impact confirmations; switching contexts refreshes visible data cleanly without blending unrelated roles.</td>
+                <td>Test multi-role and overlapping-role flows (such as Teacher + Guardian) for clarity and zero context leakage.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-04</strong></td>
+                <td>Connectivity Resilience &amp; Sync Clarity</td>
+                <td>When network connectivity is interrupted, draft/queued states and save/submitted/synced statuses remain clear so work is not silently lost or duplicated, with retries handled safely and conflicts surfaced explicitly.</td>
+                <td>Test workflows under spotty or interrupted connections and verify no duplicate records or silent data loss.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-05</strong></td>
+                <td>Privacy, Scope &amp; Need-to-Know</td>
+                <td>Personal, financial, support, and safeguarding records follow least-privilege, role-scoped, and purpose-limited access across views, search, notifications, and exports, with sensitive access audited.</td>
+                <td>Test role/scope boundaries, guardian learner restrictions, and restricted incident/support visibility.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-06</strong></td>
+                <td>Localization, Timezone &amp; Formats</td>
+                <td>Labels, languages, date/time (using school timezone), and currency/numbering formats can be adapted to school context without altering underlying record meaning.</td>
+                <td>Validate local language needs, school timezone handling (including delegation expiry), and formatting with users.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-07</strong></td>
+                <td>Recoverability &amp; Safe Corrections</td>
+                <td>Mistakes in routine entries, rosters, results, or financial transactions can be corrected or reversed through explicit, auditable workflows rather than hidden manual edits, while irreversible actions require clear confirmation.</td>
+                <td>Test mistaken-action recovery, attendance corrections, and fee reversals/adjustments.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-08</strong></td>
+                <td>Usability at Scale</td>
+                <td>Lists, searches, filters, and reports stay responsive and readable as learners, classes, terms, and transactions grow (e.g., ~500 learners at reference scale and beyond), with clear loading and failure states.</td>
+                <td>Test with representative record volumes, filters, and report views.</td>
+              </tr>
+              <tr>
+                <td><strong>NFR-09</strong></td>
+                <td>Self-Sufficient Ops &amp; Governed Support</td>
+                <td>A school without dedicated IT staff can manage day-to-day users, structure, and policies; clear help/recovery paths exist, and technical support access is distinct, authorized, and auditable.</td>
+                <td>Observe onboarding, handover, account recovery, and support escalation with school staff.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Phone-First Workflow &amp; Paper-Bridge Principles</h2>
+        <ul>
+          <li><strong>Notification Discipline:</strong> Send notifications only to relevant recipients at useful times, showing clear delivery/failure states without causing alert fatigue or falsely claiming a message was read when it was not.</li>
+          <li><strong>Controlled Paper &amp; Export Bridge:</strong> Support printable/exportable outputs where schools or authorities still require them—identifying genuinely required paper outputs first rather than forcing paperless transitions overnight.</li>
+          <li><strong>Data Sovereignty &amp; Portability:</strong> School operational data and database control remain with the school, with documented export/transition practices subject to policy and applicable law.</li>
+        </ul>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

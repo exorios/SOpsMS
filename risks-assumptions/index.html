@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Roadmap</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-page="roadmap">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-teal">Artifact 11 · Planning &amp; Governance</span>
+          <h1>Product Roadmap</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> Product Manager / Leadership</span>
+            <span><strong>Timing:</strong> Reviewed quarterly or per release</span>
+            <span><strong>Aligned With:</strong> <a href="../prd/">PRD</a> · <a href="../process-models/">Process Models</a> · <a href="../risks-assumptions/">Risks &amp; Assumptions</a></span>
+          </div>
+        </div>
+
+        <p>The roadmap for <span data-config="productShortName"></span> is phased around first-school discovery, a lean V0.1 operational foundation, and sequenced School Operations expansion—without over-committing unvalidated workflows upfront.</p>
+
+        <h2>1. Phased Product Direction &amp; Sequencing Logic</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase / Increment</th>
+                <th>Primary Focus &amp; Themes</th>
+                <th>Key Capabilities &amp; Activities</th>
+                <th>Exit / Validation Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Phase 0: Discovery &amp; First-School Validation</strong></td>
+                <td>Ground assumptions in real school workflows</td>
+                <td>Interview principal/owner, accountant, admin, and teachers; walk through a real school day; inspect existing registers/forms; map role overlaps &amp; delegations; test phone prototypes and measure task time, errors, and follow-up effort.</td>
+                <td>Core open questions clarified; assumptions tagged by evidence; initial V0.1 build slice selected.</td>
+              </tr>
+              <tr>
+                <td><strong>Increment 1: V0.1 Foundation</strong></td>
+                <td>Identity, authority, school boundary &amp; audit core</td>
+                <td>School/campus/academic setup; individual accounts; learner/staff/guardian identity foundations (including permanent Learner ID &amp; school affiliation); roles, scopes, overlapping contexts &amp; temporary delegation; admin setup, audit/correction principles &amp; notification preferences.</td>
+                <td>Single-school boundary, role/scope checks, context switching, and delegation expiry/revocation verified.</td>
+              </tr>
+              <tr>
+                <td><strong>Increment 2: Daily School Pulse</strong></td>
+                <td>High-frequency routine classroom &amp; office visibility</td>
+                <td>Class rosters, daily/session attendance with bulk + exception actions and auditable corrections, basic scoped notices, and staff responsibility/coverage assignments.</td>
+                <td>Fast phone attendance workflow validated with teachers and missing-submission tracking in place.</td>
+              </tr>
+              <tr>
+                <td><strong>Increment 3: Classroom Operations</strong></td>
+                <td>Daily homework &amp; guardian visibility</td>
+                <td>Homework assignment to class/group/learner, distinct status states, optional completion/feedback tracking, and guardian visibility where validated.</td>
+                <td>Clear distinction from chat sprawl; safe handling of paper vs. digital homework modes.</td>
+              </tr>
+              <tr>
+                <td><strong>Increment 4: Student Fee Operations</strong></td>
+                <td>Trustworthy fee ledgers, receipts &amp; approvals</td>
+                <td>Fee structures/plans, learner accounts, demands/invoices, payment recording &amp; receipts, dues/arrears tracking, guardian fee status, and approved concessions/refunds/reversals.</td>
+                <td>No silent deletion of financial history; approval thresholds and reconciliation verified.</td>
+              </tr>
+              <tr>
+                <td><strong>Increment 5: Academic Cycle</strong></td>
+                <td>Assessments, moderation &amp; versioned results</td>
+                <td>Assessment cycles/types, mark/grade entry, review/moderation queue, approved/published versioned results/reports, and factual academic observations.</td>
+                <td>Draft vs. published separation and versioned corrections validated.</td>
+              </tr>
+              <tr>
+                <td><strong>Increment 6: Lifecycle, Support &amp; Oversight</strong></td>
+                <td>Admissions, year rollover, exit &amp; leadership views</td>
+                <td>Enquiry/admissions, learner support &amp; restricted incident/safeguarding workflows, academic year closure &amp; rollover, learner transfer/exit, leadership pulse/reports, and continuity/recovery flows.</td>
+                <td>Rollover and exit preserve historical integrity and governed learner identity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Explicitly Deferred Tracks (Beyond Current Baseline)</h2>
+        <ul>
+          <li><strong>Broader Business Finance:</strong> Payroll, staff salaries, procurement, vendors, purchase orders, and general ledger business accounting.</li>
+          <li><strong>Physical Enterprise Operations:</strong> Campus infrastructure, inventory, assets, maintenance, utilities, and transport fleet/routes.</li>
+          <li><strong>Broader HR &amp; Analytics:</strong> Advanced HR beyond staff identity/assignments/access lifecycle; deep learning/developmental profiling and research workflows.</li>
+          <li><strong>Full Offline/Local Deployment &amp; Cross-School Exchanges:</strong> Full offline/local deployment is a separate future track (though V0.1 still designs for unreliable connectivity and safe recovery), and cross-school sharing remains governed rather than automatic.</li>
+        </ul>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="../assets/config.js"></script>
+  <script src="../assets/nav.js"></script>
+</body>
+</html>
