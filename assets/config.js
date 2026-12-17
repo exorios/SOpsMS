@@ -1,7 +1,7 @@
 /**
  * GLOBAL PRODUCT CONFIGURATION
  * Edit values here once to update the product name, school name,
- * version, metadata, and references across ALL 13 pages.
+ * version, status, metadata, and references across ALL pages.
  */
 window.SITE_CONFIG = {
   // Naming (Subject to change — update here only)
@@ -23,14 +23,14 @@ window.SITE_CONFIG = {
 
   // Product & Leadership Review Lenses (from Lifecycle Spec)
   team: [
-    { name: "B L", role: "CEO, Strategy & Capital", lens: "School value, adoption, sustainability, product boundary" },
-    { name: "L X", role: "0-to-1 & Validation", lens: "Real-world learning, speed, first-school experiments" },
-    { name: "R A", role: "Product & Business Analysis", lens: "User journeys, requirements, completeness, acceptance" },
-    { name: "L S", role: "Data & Economics", lens: "Volume, operating cost, pricing and evidence" },
-    { name: "L L", role: "Product Engineering & UX", lens: "Interaction model, data concepts, mobile-first usability" },
-    { name: "E A", role: "TPM, Systems & Security", lens: "Access control, dependencies, lifecycle, resilience" },
-    { name: "J S", role: "Delivery & Operations", lens: "Process sequencing, ownership, calendar and execution" },
-    { name: "L B", role: "Product Documentation & Synthesis", lens: "Coherence, decision tracking, living documentation" }
+    { name: "Bai Lu", role: "CEO, Strategy & Capital", lens: "School value, adoption, sustainability, product boundary" },
+    { name: "Lu Xueqi", role: "0-to-1 & Validation", lens: "Real-world learning, speed, first-school experiments" },
+    { name: "Ria", role: "Product & Business Analysis", lens: "User journeys, requirements, completeness, acceptance" },
+    { name: "Lu Si", role: "Data & Economics", lens: "Volume, operating cost, pricing and evidence" },
+    { name: "Luna", role: "Product Engineering & UX", lens: "Interaction model, data concepts, mobile-first usability" },
+    { name: "Ela", role: "TPM, Systems & Security", lens: "Access control, dependencies, lifecycle, resilience" },
+    { name: "Jess", role: "Delivery & Operations", lens: "Process sequencing, ownership, calendar and execution" },
+    { name: "Lila", role: "Product Documentation & Synthesis", lens: "Coherence, decision tracking, living documentation" }
   ],
 
   // Master Artifact Registry (drives navigation & landing page cards)
@@ -39,7 +39,7 @@ window.SITE_CONFIG = {
       id: "home",
       title: "Overview",
       shortTitle: "Overview",
-      file: "index.html",
+      slug: "",
       owner: "Product Leadership",
       timing: "Living HQ",
       category: "HQ",
@@ -49,7 +49,7 @@ window.SITE_CONFIG = {
       id: "brd",
       title: "Business Requirements Document (BRD)",
       shortTitle: "1. BRD",
-      file: "brd.html",
+      slug: "brd/",
       owner: "Business Analyst / Project Manager",
       timing: "Upfront before delivery",
       category: "Strategy",
@@ -59,7 +59,7 @@ window.SITE_CONFIG = {
       id: "prd",
       title: "Product Requirements Document (PRD)",
       shortTitle: "2. PRD",
-      file: "prd.html",
+      slug: "prd/",
       owner: "Product Manager",
       timing: "Before sprint planning or build",
       category: "Strategy",
@@ -69,7 +69,7 @@ window.SITE_CONFIG = {
       id: "stakeholders",
       title: "Stakeholder & User Analysis",
       shortTitle: "3. Stakeholders",
-      file: "stakeholders.html",
+      slug: "stakeholders/",
       owner: "PM / BA / UX",
       timing: "Early discovery & evolving",
       category: "Discovery & UX",
@@ -79,7 +79,7 @@ window.SITE_CONFIG = {
       id: "user-journeys",
       title: "User Journeys",
       shortTitle: "4. User Journeys",
-      file: "user-journeys.html",
+      slug: "user-journeys/",
       owner: "UX / Product Designer / PM",
       timing: "During design and scoping",
       category: "Discovery & UX",
@@ -89,7 +89,7 @@ window.SITE_CONFIG = {
       id: "use-cases",
       title: "Use Cases",
       shortTitle: "5. Use Cases",
-      file: "use-cases.html",
+      slug: "use-cases/",
       owner: "BA / Systems Analyst / PM",
       timing: "Specifying complex workflows",
       category: "Behavior & Logic",
@@ -99,7 +99,7 @@ window.SITE_CONFIG = {
       id: "process-models",
       title: "Process Models",
       shortTitle: "6. Process Models",
-      file: "process-models.html",
+      slug: "process-models/",
       owner: "BA / Operations Lead",
       timing: "Before automating workflows",
       category: "Behavior & Logic",
@@ -109,7 +109,7 @@ window.SITE_CONFIG = {
       id: "functional-requirements",
       title: "Functional Requirements",
       shortTitle: "7. Functional Reqs",
-      file: "functional-requirements.html",
+      slug: "functional-requirements/",
       owner: "PM / BA / Tech Lead",
       timing: "Feeds specs, backlog & QA",
       category: "Behavior & Logic",
@@ -119,7 +119,7 @@ window.SITE_CONFIG = {
       id: "business-rules",
       title: "Business Rules",
       shortTitle: "8. Business Rules",
-      file: "business-rules.html",
+      slug: "business-rules/",
       owner: "Domain SME / BA / PM",
       timing: "Explicit across product lifecycle",
       category: "Behavior & Logic",
@@ -129,7 +129,7 @@ window.SITE_CONFIG = {
       id: "nfr",
       title: "Non-Functional Requirements",
       shortTitle: "9. Non-Functional Reqs",
-      file: "nfr.html",
+      slug: "nfr/",
       owner: "Architect / Security / SRE / PM",
       timing: "Alongside functional specs",
       category: "Quality & Delivery",
@@ -139,7 +139,7 @@ window.SITE_CONFIG = {
       id: "user-stories",
       title: "User Stories & Acceptance Criteria",
       shortTitle: "10. User Stories",
-      file: "user-stories.html",
+      slug: "user-stories/",
       owner: "Product Owner / PM / QA",
       timing: "Iterative during sprints",
       category: "Quality & Delivery",
@@ -149,7 +149,7 @@ window.SITE_CONFIG = {
       id: "roadmap",
       title: "Product Roadmap",
       shortTitle: "11. Roadmap",
-      file: "roadmap.html",
+      slug: "roadmap/",
       owner: "Product Manager / Leadership",
       timing: "Reviewed quarterly / per release",
       category: "Planning & Governance",
@@ -159,7 +159,7 @@ window.SITE_CONFIG = {
       id: "risks-assumptions",
       title: "Product Risks & Assumptions",
       shortTitle: "12. Risks & Assumptions",
-      file: "risks-assumptions.html",
+      slug: "risks-assumptions/",
       owner: "PM / Tech Lead / BA",
       timing: "Living log from discovery to launch",
       category: "Planning & Governance",

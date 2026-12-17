@@ -50,7 +50,7 @@
               <li><strong>Broader Business Finance:</strong> Payroll, staff salaries, procurement, vendors, purchase orders, and general ledger accounting.</li>
               <li><strong>Physical Enterprise Ops:</strong> Infrastructure, inventory, assets, facilities, maintenance, utilities, and transport fleet/routes.</li>
               <li><strong>Advanced HR:</strong> Beyond staff identity, role assignments, temporary cover, and access lifecycle.</li>
-              <li><strong>Full Offline/Local Deployment:</strong> Distinct future track (though V0.1 still designs for unreliable connectivity and safe recovery).</li>
+              <li><strong>Full Offline/Local Deployment:</strong> Distinct future track (though V0.1 still addresses unreliable connectivity and safe recovery).</li>
               <li><strong>Advanced Learning &amp; Research:</strong> Loosely coupled learning/developmental profiling modules and Alliance-wide data exchanges.</li>
             </ul>
           </div>
@@ -87,8 +87,9 @@
       const cfg = window.SITE_CONFIG;
       const grid = document.getElementById("artifact-grid");
       cfg.artifacts.filter(a => a.id !== "home").forEach(item => {
+        const href = item.slug || (item.file ? item.file.replace(/\.html$/, "/") : "./");
         grid.innerHTML += `
-          <a class="artifact-card" href="${item.file}">
+          <a class="artifact-card" href="${href}">
             <div>
               <span class="badge badge-gray">${item.category}</span>
               <h3>${item.title}</h3>
