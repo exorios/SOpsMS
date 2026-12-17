@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Rules</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="business-rules">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-blue">Artifact 08 · Behavior &amp; Logic</span>
+          <h1>Business Rules</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> Domain SME / BA / PM</span>
+            <span><strong>Timing:</strong> Explicit across product lifecycle</span>
+            <span><strong>Purpose:</strong> Keep policies, constraints, and decision logic explicit rather than hidden in UI or code</span>
+          </div>
+        </div>
+
+        <p>Business rules govern decisions, permissions, data integrity, and exceptions across <span data-config="productShortName"></span>. School-specific policies are configurable where noted, while platform integrity safeguards remain mandatory.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Domain</th>
+                <th>Rule Statement &amp; Decision Logic</th>
+                <th>Configurability / Safeguard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BR-01</strong></td>
+                <td>Identity &amp; Authority</td>
+                <td>Access is evaluated by active role, scope, and time validity—never by URL knowledge, UI selection alone, or unverified attributes. Routine cover uses individual accounts and delegation, never shared credentials.</td>
+                <td><strong>Mandatory Platform Safeguard</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BR-02</strong></td>
+                <td>Overlapping Social Roles</td>
+                <td>One person may hold multiple roles (e.g., Teacher + Guardian or Principal + Guardian) with distinct contexts. Guardian access exposes only authorized linked learners; staff/admin privileges never expand guardian access or enable self-approval.</td>
+                <td><strong>Mandatory Platform Safeguard</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BR-03</strong></td>
+                <td>Temporary Delegation</td>
+                <td>Delegations specify grantor, recipient, role/responsibility, scope, start, and expiry (evaluated in school timezone). Expiry removes effective access automatically; early revocation stops new protected actions immediately; default onward re-delegation is disallowed unless explicitly permitted.</td>
+                <td><strong>School Policy Configurable</strong> (grantors, presets/limits, approval rules)</td>
+              </tr>
+              <tr>
+                <td><strong>BR-04</strong></td>
+                <td>Learner ID &amp; Affiliation</td>
+                <td>A permanent Learner ID belongs to the learner across time; school affiliation is a separate dated relationship. Ending affiliation or exiting a learner closes active school access without erasing permanent identity or governed historical records.</td>
+                <td><strong>Mandatory Platform Safeguard</strong> + School retention/disclosure policy</td>
+              </tr>
+              <tr>
+                <td><strong>BR-05</strong></td>
+                <td>Guardian Authority &amp; Shared Phones</td>
+                <td>Guardian access and updates depend on verified relationships and authority/restriction rules—never on matching surnames or shared family phone numbers alone.</td>
+                <td><strong>School Policy + Legal/Governance Review</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BR-06</strong></td>
+                <td>Historical Integrity &amp; Corrections</td>
+                <td>Corrections to attendance, results, or financial records must preserve history (who, when, why, before/after or reversal/adjustment reference) rather than silently deleting or overwriting past records.</td>
+                <td><strong>Mandatory Audit Safeguard</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BR-07</strong></td>
+                <td>Fee Recording vs. Adjustments</td>
+                <td>Recording a payment is distinct from granting concessions, discounts, scholarships, refunds, or fee structure changes. Sensitive adjustments enforce approval rules and separation of duties where configured.</td>
+                <td><strong>School Policy / Threshold Configurable</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BR-08</strong></td>
+                <td>Homework &amp; Result States</td>
+                <td>Homework states (assigned, viewed, submitted, completed, reviewed) are distinct and configurable; unpublished assessment drafts are not exposed as published results; published results are versioned.</td>
+                <td><strong>School Policy Configurable</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BR-09</strong></td>
+                <td>Observations &amp; Safeguarding</td>
+                <td>Academic observations and support records keep factual observations distinct from interpretation and avoid permanent labels or speculative diagnoses. Restricted/safeguarding records follow strict need-to-know access and distinguish report, allegation, observation, and confirmed finding.</td>
+                <td><strong>Mandatory Governance / Need-to-Know Rule</strong></td>
+              </tr>
+              <tr>
+                <td><strong>BR-10</strong></td>
+                <td>Effective Dates &amp; Retrofitting</td>
+                <td>Structural/policy changes (classes, timetables, fee plans, calendars) use effective dates so historical records remain accurate, and simple school modes work without forcing unused complex features.</td>
+                <td><strong>School Configurable</strong> (within platform safeguards)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
