@@ -17,7 +17,15 @@
       { id: "brd", title: "Business Requirements Document (BRD)", shortTitle: "1. BRD", file: "brd.html", category: "Strategy" },
       { id: "prd", title: "Product Requirements Document (PRD)", shortTitle: "2. PRD", file: "prd.html", category: "Strategy" },
       { id: "stakeholders", title: "Stakeholder & User Analysis", shortTitle: "3. Stakeholders", file: "stakeholders.html", category: "Discovery & UX" },
-      { id: "user-journeys", title: "User Journeys", shortTitle: "4. User Journeys", file: "user-journeys.html", category: "Discovery & UX" }
+      { id: "user-journeys", title: "User Journeys", shortTitle: "4. User Journeys", file: "user-journeys.html", category: "Discovery & UX" },
+      { id: "use-cases", title: "Use Cases", shortTitle: "5. Use Cases", file: "use-cases.html", category: "Behavior & Logic" },
+      { id: "process-models", title: "Process Models", shortTitle: "6. Process Models", file: "process-models.html", category: "Behavior & Logic" },
+      { id: "functional-requirements", title: "Functional Requirements", shortTitle: "7. Functional Reqs", file: "functional-requirements.html", category: "Behavior & Logic" },
+      { id: "business-rules", title: "Business Rules", shortTitle: "8. Business Rules", file: "business-rules.html", category: "Behavior & Logic" },
+      { id: "nfr", title: "Non-Functional Requirements", shortTitle: "9. Non-Functional Reqs", file: "nfr.html", category: "Quality & Delivery" },
+      { id: "user-stories", title: "User Stories & Acceptance Criteria", shortTitle: "10. User Stories", file: "user-stories.html", category: "Quality & Delivery" },
+      { id: "roadmap", title: "Product Roadmap", shortTitle: "11. Roadmap", file: "roadmap.html", category: "Planning & Governance" },
+      { id: "risks-assumptions", title: "Product Risks & Assumptions", shortTitle: "12. Risks & Assumptions", file: "risks-assumptions.html", category: "Planning & Governance" }
     ]
   };
 
