@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Requirements Document (BRD)</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="brd">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-blue">Artifact 01 · Strategy</span>
+          <h1>Business Requirements Document (BRD)</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> Business Analyst / Project Manager</span>
+            <span><strong>Timing:</strong> Upfront before delivery</span>
+            <span><strong>Product:</strong> <span data-config="productName"></span> (<span data-config="productShortName"></span>)</span>
+            <span><strong>Reference Baseline:</strong> <span data-config="referenceProfile"></span></span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Cross-Reference Rule:</strong> Business objectives defined here map directly to measurable product outcomes in the <a href="prd.html">PRD</a> and operational lifecycles in <a href="process-models.html">Process Models</a> without duplicating detailed specifications.
+        </div>
+
+        <h2>1. Business Problem Statement</h2>
+        <p>Small and medium schools (exemplified by a single-campus Nursery-to-Class 8 school of ~500 learners) rely heavily on physical paper registers, fragmented messaging chats (such as WhatsApp groups), and manual re-entry to run daily operations. When routine records are scattered or re-typed across books and chats, staff waste time searching for information, errors go untracked, follow-ups on absences or fee dues fall through the cracks, and school leadership lacks a trustworthy, real-time view of daily operations.</p>
+        <p>Furthermore, existing software often assumes rigid corporate departments, single-role staff profiles, and full-time IT support—clashing with how real schools operate, where one person may cover multiple duties, hold overlapping roles (such as teacher and parent), or step into temporary responsibilities during absences.</p>
+
+        <h2>2. Business Objectives &amp; Measurable Outcomes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Goal ID</th>
+                <th>Business Objective</th>
+                <th>Expected Operational Outcome</th>
+                <th>Target Metric / Validation Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BO-01</strong></td>
+                <td>Mobile-first operational capture</td>
+                <td>Staff create, update, find, and share routine records from their phones at the point of work rather than re-entering from paper registers.</td>
+                <td>Measured via task completion time, error/correction rate, and successful mobile usage in first-school trials.</td>
+              </tr>
+              <tr>
+                <td><strong>BO-02</strong></td>
+                <td>Eliminate duplicate entry &amp; chat sprawl</td>
+                <td>Verified attendance, homework, notices, and fee records are captured once and reused with permission instead of recreated across registers and chats.</td>
+                <td>Reduction in duplicate data entry fields, missing-record rate, and reliance on ad-hoc chat threads for routine records.</td>
+              </tr>
+              <tr>
+                <td><strong>BO-03</strong></td>
+                <td>Reflect real school roles &amp; cover</td>
+                <td>Multi-role staff, teacher-parents, and temporary role delegations work safely with clear context and accountability.</td>
+                <td>Zero credential sharing for routine cover; accurate attribution and instant revocation/expiry of temporary authority.</td>
+              </tr>
+              <tr>
+                <td><strong>BO-04</strong></td>
+                <td>Trustworthy records &amp; fee visibility</td>
+                <td>School leaders and guardians have clear, accurate visibility into attendance, homework, academic progress, and learner fee ledgers/dues.</td>
+                <td>Lower follow-up effort on absences and arrears; auditable corrections/reversals with no silent history deletion.</td>
+              </tr>
+              <tr>
+                <td><strong>BO-05</strong></td>
+                <td>Low-friction school adoption &amp; control</td>
+                <td>A small school can adopt and configure the system without a dedicated IT department while retaining school data/database control.</td>
+                <td>Validated through first-school onboarding observation, support cost tracking, and clear data control policies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. High-Level Scope &amp; Boundaries</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>In Scope for Business Baseline</h3>
+            <ul>
+              <li>School, campus, academic year/term, grade/section, and operational configuration (SO-01, SO-04).</li>
+              <li>Enquiry, admissions, permanent Learner ID matching/creation, time-bounded school affiliation, and verified guardian linking (SO-02, SO-03).</li>
+              <li>Staff profiles, role assignments, overlapping social roles with switchable contexts, and scoped temporary delegations (SO-05, SO-20).</li>
+              <li>Daily/session attendance, lesson/teaching notes, homework &amp; completion tracking, and structured guardian engagement/notices (SO-06–SO-09, SO-14).</li>
+              <li>Academic monitoring, assessments, results/reporting, learner support, and restricted incident/safeguarding workflows (SO-10–SO-12, SO-15–SO-16).</li>
+              <li>Student fee operations (fee plans, learner accounts, demands/invoices, concessions, receipts, dues, reversals/adjustments) (SO-13).</li>
+              <li>Oversight reporting, academic year closure/rollover, and learner transfer/withdrawal/exit (SO-17–SO-19).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Out of Scope / Deferred</h3>
+            <ul>
+              <li>Payroll, staff salary processing, procurement, vendors, purchase orders, and general ledger business accounting.</li>
+              <li>Physical enterprise operations: campus infrastructure, inventory, assets, maintenance, utilities, and transport fleet/routes.</li>
+              <li>Broad HR management beyond staff identity, assignments, and access lifecycle.</li>
+              <li>Full offline/local deployment (distinct future track; V0.1 still addresses interrupted connectivity safely).</li>
+              <li>Deep learning/developmental analytics modules and automatic cross-school or Alliance data sharing.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>4. Commercial &amp; Strategic Justification</h2>
+        <ul>
+          <li><strong>High-Frequency Wedge &amp; Retention:</strong> Daily attendance, homework, fee tracking, and guardian updates touch staff and families every day—creating habit-forming operational value rather than shelfware.</li>
+          <li><strong>Built for Small-School Economics:</strong> Designing for lean teams without IT staff—and modeling unit economics across 10, 50, and 200 schools—keeps onboarding practical and sustainable.</li>
+          <li><strong>Configurability Over Hard-Coding:</strong> Keeping grade labels, fee cycles, and approval thresholds configurable allows the product to adapt across schools without custom rewrites for every institution.</li>
+          <li><strong>Trust &amp; Data Sovereignty:</strong> Preserving audit history, separating person/account/role/scope, and keeping school data control with the school build long-term trust with principals, owners, and families.</li>
+        </ul>
+
+        <h2>5. Governance &amp; First-School Validation Approach</h2>
+        <p>This baseline is validated empirically with a reference partner school (<span data-config="referenceProfile"></span>) through observation, prototype testing, and before/after measurement of task time, error rates, missing records, and follow-up effort—rather than treating one school's exception as a universal rule. Consequential decisions are tracked in the living governance ledger alongside <a href="risks-assumptions.html">Product Risks &amp; Assumptions</a>.</p>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
