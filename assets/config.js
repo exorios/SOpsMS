@@ -23,14 +23,14 @@ window.SITE_CONFIG = {
 
   // Product & Leadership Review Lenses (from Lifecycle Spec)
   team: [
-    { name: "Bai Lu", role: "CEO, Strategy & Capital", lens: "School value, adoption, sustainability, product boundary" },
-    { name: "Lu Xueqi", role: "0-to-1 & Validation", lens: "Real-world learning, speed, first-school experiments" },
-    { name: "Ria", role: "Product & Business Analysis", lens: "User journeys, requirements, completeness, acceptance" },
-    { name: "Lu Si", role: "Data & Economics", lens: "Volume, operating cost, pricing and evidence" },
-    { name: "Luna", role: "Product Engineering & UX", lens: "Interaction model, data concepts, mobile-first usability" },
-    { name: "Ela", role: "TPM, Systems & Security", lens: "Access control, dependencies, lifecycle, resilience" },
-    { name: "Jess", role: "Delivery & Operations", lens: "Process sequencing, ownership, calendar and execution" },
-    { name: "Lila", role: "Product Documentation & Synthesis", lens: "Coherence, decision tracking, living documentation" }
+    { name: "B L", role: "CEO, Strategy & Capital", lens: "School value, adoption, sustainability, product boundary" },
+    { name: "L X", role: "0-to-1 & Validation", lens: "Real-world learning, speed, first-school experiments" },
+    { name: "R A", role: "Product & Business Analysis", lens: "User journeys, requirements, completeness, acceptance" },
+    { name: "L S", role: "Data & Economics", lens: "Volume, operating cost, pricing and evidence" },
+    { name: "L L", role: "Product Engineering & UX", lens: "Interaction model, data concepts, mobile-first usability" },
+    { name: "E A", role: "TPM, Systems & Security", lens: "Access control, dependencies, lifecycle, resilience" },
+    { name: "J S", role: "Delivery & Operations", lens: "Process sequencing, ownership, calendar and execution" },
+    { name: "L B", role: "Product Documentation & Synthesis", lens: "Coherence, decision tracking, living documentation" }
   ],
 
   // Master Artifact Registry (drives navigation & landing page cards)
