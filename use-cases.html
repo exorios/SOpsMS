@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use Cases</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="use-cases">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-blue">Artifact 05 · Behavior &amp; Logic</span>
+          <h1>Use Cases</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> BA / Systems Analyst / PM</span>
+            <span><strong>Timing:</strong> When specifying complex workflows</span>
+            <span><strong>Links To:</strong> <a href="process-models.html">Process Models</a> · <a href="business-rules.html">Business Rules</a> · <a href="user-stories.html">User Stories</a></span>
+          </div>
+        </div>
+
+        <p>Use cases specify detailed actor-system interactions, preconditions, main flows, alternate paths, and exception/failure handling for high-value and high-risk workflows in <span data-config="productShortName"></span>.</p>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-teal">UC-01 · Authority &amp; Delegation</span>
+          <h3>Grant, Enforce, and Revoke Temporary Role Delegation</h3>
+          <p><strong>Primary Actors:</strong> Principal / Authorized Grantor · Delegated Staff Recipient · System</p>
+          <p><strong>Preconditions:</strong> Grantor holds authority to grant delegations; recipient has an active individual account and school affiliation; active context is visible.</p>
+          <p><strong>Main Flow:</strong></p>
+          <ol>
+            <li>Grantor selects an existing recipient account (never creating a shared login) and chooses a permitted role bundle or scoped responsibility.</li>
+            <li>Grantor selects scope (e.g., specific class, classes, campus, or whole school), start time, expiry time, and any configured limits/reason.</li>
+            <li>System displays plain-language permissions and scope summary for confirmation.</li>
+            <li>Grantor confirms; system records the grant with grantor, recipient, role, scope, start, expiry, and reason, and sends an in-app notification to the recipient.</li>
+            <li>Recipient switches to the delegated context; system checks role, scope, and validity window on every protected action and records audit attribution.</li>
+          </ol>
+          <p><strong>Alternate &amp; Exception Flows:</strong></p>
+          <ul>
+            <li><em>Early Revocation:</em> Grantor revokes before expiry; system removes effective access immediately, records actor/timestamp, preserves prior saved records/audit history, and notifies/explains to recipient.</li>
+            <li><em>Automatic Expiry:</em> Once expiry passes (using school timezone), grant becomes inactive; protected actions are denied with a clear explanation while saved records remain attributed.</li>
+            <li><em>Onward Re-Delegation Blocked:</em> By default, a delegated user cannot re-delegate authority unless explicitly permitted by policy.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-blue">UC-02 · Daily Operations</span>
+          <h3>Record Class Attendance &amp; Log Auditable Correction</h3>
+          <p><strong>Primary Actors:</strong> Class Teacher / Substitute / Authorized Attendance Taker · Admin · Guardian (via notification)</p>
+          <p><strong>Preconditions:</strong> Active school day/session; user is authorized for the target class/session and active context is shown.</p>
+          <p><strong>Main Flow:</strong></p>
+          <ol>
+            <li>User opens the class roster defaulting to active school, current date/session, and assigned class.</li>
+            <li>User applies bulk common status (e.g., Present) and updates individual exceptions (Late, Leave, Absent, early departure) with time/reason where configured.</li>
+            <li>User reviews and submits; system validates scope and duplicate submission rules, saves attendance with actor, date, session, and timestamp, and updates attendance views.</li>
+            <li>Where school policy requires notification, system queues/sends alerts to verified authorized guardians and tracks delivery status.</li>
+          </ol>
+          <p><strong>Alternate &amp; Exception Flows:</strong></p>
+          <ul>
+            <li><em>Post-Submission Correction:</em> Authorized user edits an entry; system requires a reason, preserves original value, new value, editor, timestamp, and reason in audit history, and never silently overwrites.</li>
+            <li><em>Connectivity Interruption:</em> Draft/queue state is surfaced clearly; retries avoid duplicate entries and highlight any conflict.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-teal">UC-03 · Identity &amp; Enrolment</span>
+          <h3>Enrol Learner with Permanent Learner ID &amp; Verified Guardians</h3>
+          <p><strong>Primary Actors:</strong> School Administrator · Guardian · Principal / Approver (where required)</p>
+          <p><strong>Preconditions:</strong> Learner admission is accepted/ready for enrolment; school academic year, grades, and sections are configured.</p>
+          <p><strong>Main Flow:</strong></p>
+          <ol>
+            <li>Admin checks for an existing learner identity to match or creates a new <strong>permanent Learner ID</strong> (distinct from school-specific affiliation).</li>
+            <li>Admin creates a dated <strong>school affiliation</strong> (start date, status) and assigns grade/section/academic year placement.</li>
+            <li>Admin links one or more verified guardians with explicit relationship and authority/contact details, plus emergency contacts.</li>
+            <li>System activates enrolment so the learner appears on active rosters and authorized guardian views.</li>
+          </ol>
+          <p><strong>Alternate &amp; Exception Flows:</strong></p>
+          <ul>
+            <li><em>Returning Learner:</em> Matches existing permanent Learner ID and opens a new affiliation period rather than creating a duplicate identity.</li>
+            <li><em>Custody/Authority Restriction or Shared Phone:</em> Access is governed by verified relationship and policy—never inferred solely from matching surname or shared family phone.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-amber">UC-04 · Financial Operations</span>
+          <h3>Record Fee Payment, Issue Receipt &amp; Process Concession/Reversal</h3>
+          <p><strong>Primary Actors:</strong> Accountant / Authorized Finance Staff · Approver (Principal/Designated) · Guardian</p>
+          <p><strong>Preconditions:</strong> Fee heads/structures and learner fee account/demand exist; user has active finance authority within scope.</p>
+          <p><strong>Main Flow:</strong></p>
+          <ol>
+            <li>Accountant selects learner fee account, enters payment amount, date, channel/method, and reference, and submits after duplicate check.</li>
+            <li>System issues a receipt, updates the learner's balance/status (paid, partial, overdue), and records full transaction history.</li>
+            <li>Authorized guardian sees updated demand, receipt, and balance for linked learners they are authorized to view.</li>
+          </ol>
+          <p><strong>Alternate &amp; Exception Flows:</strong></p>
+          <ul>
+            <li><em>Concession, Refund, or Correction:</em> Routed for required approval (enforcing thresholds and separation of requester/approver where required); if approved, posts a traceable adjustment/reversal referencing the original transaction without deleting history.</li>
+            <li><em>Rejection:</em> Original transaction remains untouched; rejection and reason are recorded.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">UC-05 · Lifecycle &amp; Continuity</span>
+          <h3>Year-End Rollover or Learner Exit / Transfer</h3>
+          <p><strong>Primary Actors:</strong> Administrator · Principal · Accountant · Guardian</p>
+          <p><strong>Preconditions:</strong> Academic year or learner transition event occurs; relevant records and clearances are reviewed.</p>
+          <p><strong>Main Flow (Year Rollover):</strong> Admin/principal reviews pending results, fees, and unresolved items, records promotion/repeat/other progression decisions, creates next-year enrolments/placements, and preserves prior-year records as historical without overwriting past classes, attendance, or fee plans.</p>
+          <p><strong>Main Flow (Transfer / Exit):</strong> Admin records exit effective date and reason category, checks clearances/balances, closes school affiliation, prepares authorized transfer documents/export per policy, and keeps permanent Learner ID and governed historical records intact.</p>
+        </div>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
