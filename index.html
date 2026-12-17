@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Operations &amp; Management System</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <section class="hero">
+          <span class="badge badge-blue">Product Specification HQ · Non-Technical</span>
+          <h1 data-config="productName">School Operations &amp; Management System</h1>
+          <p data-config="tagline"></p>
+          <div class="doc-meta-grid">
+            <span><strong>Code / Alias:</strong> <span data-config="productShortName"></span></span>
+            <span><strong>Reference School:</strong> <span data-config="schoolName"></span></span>
+            <span><strong>Profile:</strong> <span data-config="referenceProfile"></span></span>
+            <span><strong>Version:</strong> <span data-config="version"></span></span>
+          </div>
+        </section>
+
+        <div class="callout callout-teal">
+          <strong>Document Layer Boundary:</strong> This site documents the <strong>complete Product, Business, Operations, UX, and Governance layer</strong>—from business justification through detailed use cases, business rules, and testable user stories. Engineering implementation details (code, database schemas, infrastructure) are intentionally excluded.
+        </div>
+
+        <h2>Confirmed Direction &amp; Scope Boundaries</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-teal">In Scope — Product Baseline</span>
+            <h3>What This Product Covers</h3>
+            <ul>
+              <li><strong>Phone-First Routine Ops:</strong> Create, update, find, and share records from a phone with minimal typing and duplicate entry.</li>
+              <li><strong>Real-World Roles &amp; Delegation:</strong> Separates person, account, role, scope, assignment, and temporary time-bounded delegation with full audit history.</li>
+              <li><strong>Multiple Overlapping Roles:</strong> One login for someone who is both a teacher and a guardian, with clean, switchable role contexts.</li>
+              <li><strong>Student Fee Operations:</strong> Fee structures, learner accounts, demands/invoices, concessions, receipts, dues, and guardian-facing status.</li>
+              <li><strong>20 Lifecycle Areas (SO-01 to SO-20):</strong> Setup, admissions, permanent Learner ID, attendance, homework, communications, assessments, results, support/safeguarding, rollover, and transfer/exit.</li>
+              <li><strong>School Autonomy &amp; Configurability:</strong> Built to fit small-to-medium schools without hard-coding org charts or requiring an IT department.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge badge-amber">Explicitly Deferred</span>
+            <h3>Outside Current Product Baseline</h3>
+            <ul>
+              <li><strong>Broader Business Finance:</strong> Payroll, staff salaries, procurement, vendors, purchase orders, and general ledger accounting.</li>
+              <li><strong>Physical Enterprise Ops:</strong> Infrastructure, inventory, assets, facilities, maintenance, utilities, and transport fleet/routes.</li>
+              <li><strong>Advanced HR:</strong> Beyond staff identity, role assignments, temporary cover, and access lifecycle.</li>
+              <li><strong>Full Offline/Local Deployment:</strong> Distinct future track (though V0.1 still designs for unreliable connectivity and safe recovery).</li>
+              <li><strong>Advanced Learning &amp; Research:</strong> Loosely coupled learning/developmental profiling modules and Alliance-wide data exchanges.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>Product Artifact Library (All 12 Specifications)</h2>
+        <p style="color: var(--text-muted); margin-top: 0;">Each artifact is maintained as a standalone reference page. To prevent duplication, goals link directly to metrics, and user stories trace back to lifecycle areas (SO-01–SO-20) and business rules.</p>
+        <div class="grid-3" id="artifact-grid"></div>
+
+        <h2>Cross-Functional Review Lenses</h2>
+        <p style="color: var(--text-muted); margin-top: 0;">Modeled specialist review responsibilities applied across every artifact in this specification suite.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Team Member</th>
+                <th>Role</th>
+                <th>Primary Review Lens</th>
+              </tr>
+            </thead>
+            <tbody id="team-table-body"></tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+  <script>
+    (function () {
+      const cfg = window.SITE_CONFIG;
+      const grid = document.getElementById("artifact-grid");
+      cfg.artifacts.filter(a => a.id !== "home").forEach(item => {
+        grid.innerHTML += `
+          <a class="artifact-card" href="${item.file}">
+            <div>
+              <span class="badge badge-gray">${item.category}</span>
+              <h3>${item.title}</h3>
+              <p>${item.summary}</p>
+            </div>
+            <div class="card-foot">
+              <strong>Owner:</strong> ${item.owner}<br/>
+              <strong>Timing:</strong> ${item.timing}
+            </div>
+          </a>
+        `;
+      });
+
+      const tbody = document.getElementById("team-table-body");
+      cfg.team.forEach(m => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${m.name}</strong></td>
+            <td>${m.role}</td>
+            <td>${m.lens}</td>
+          </tr>
+        `;
+      });
+    })();
+  </script>
+</body>
+</html>
