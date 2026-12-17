@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stakeholder &amp; User Analysis</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="stakeholders">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-teal">Artifact 03 · Discovery &amp; UX</span>
+          <h1>Stakeholder &amp; User Analysis</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> PM / BA / UX</span>
+            <span><strong>Timing:</strong> Early discovery &amp; updated as scope evolves</span>
+            <span><strong>Core Rule:</strong> A person is not a role; roles describe responsibilities and permissions in a scope.</span>
+          </div>
+        </div>
+
+        <h2>1. Core Identity &amp; Role Separation</h2>
+        <p>In <span data-config="productShortName"></span>, stakeholders are modeled through distinct concepts so real school complexity does not break permissions or data privacy:</p>
+        <ul>
+          <li><strong>Person vs. Account:</strong> A human being (e.g., Ms. Ayesha) has one authenticated app account—never a shared login or password handoff.</li>
+          <li><strong>Role vs. Assignment vs. Scope:</strong> A role (e.g., Teacher, Class Accountant, Attendance Officer) is a capability bundle assigned to a person for a defined scope (e.g., Class 4, Nursery–Class 8, campus, or whole school).</li>
+          <li><strong>Delegation vs. Context:</strong> Delegation grants temporary, time-bounded authority within a scope; Context is the active role and scope the user is currently operating in.</li>
+        </ul>
+
+        <h2>2. Primary Users &amp; Stakeholders</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stakeholder / Role</th>
+                <th>Key Responsibilities</th>
+                <th>Core Needs &amp; Pain Points</th>
+                <th>Influence &amp; Sign-Off</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Principal / School Head / Owner</strong></td>
+                <td>School direction, policy &amp; calendar setup, staffing/delegation grants, high-risk approvals (concessions/refunds/results), daily/periodic oversight, leadership succession.</td>
+                <td>Needs daily school pulse (absences, pending tasks, fee status, exceptions) without chasing five people; needs clean authority controls and handover safety.</td>
+                <td><strong>High Influence / Primary Operational Approver</strong> for school policies, delegations, high-risk actions, and pilot validation.</td>
+              </tr>
+              <tr>
+                <td><strong>Vice Principal / Academic Lead</strong></td>
+                <td>Academic structure, timetable/subject allocation, assessment review/moderation, teaching/homework oversight, support escalation.</td>
+                <td>Needs visibility into syllabus/assessment readiness, missing marks, and staffing gaps without creating busywork for teachers.</td>
+                <td><strong>High Influence</strong> on academic workflows, assessment cycles, and teaching coverage.</td>
+              </tr>
+              <tr>
+                <td><strong>School Administrator / Office Staff</strong></td>
+                <td>Admissions, permanent Learner ID &amp; enrolment, guardian linking, rosters, user accounts, notices, year rollover, transfers/exits, support logs.</td>
+                <td>Wants to stop re-typing across registers, WhatsApp, and spreadsheets; needs clear checklists, duplicate checks, and safe correction flows.</td>
+                <td><strong>High Operational Impact</strong>; key day-to-day workflow owner and discovery observer.</td>
+              </tr>
+              <tr>
+                <td><strong>Teacher / Class Teacher</strong></td>
+                <td>Daily/session attendance, optional lesson notes, homework assignment &amp; completion/feedback, class observations, guardian communication, substitute cover.</td>
+                <td>Needs fast phone workflows with smart defaults and bulk actions; hates long forms, duplicate registers, and confusing class/role switches.</td>
+                <td><strong>Primary Daily User</strong>; determines real-world mobile adoption and task speed.</td>
+              </tr>
+              <tr>
+                <td><strong>Accountant / Finance Staff</strong></td>
+                <td>Fee structures &amp; plans, learner fee accounts, demands/invoices, payment &amp; receipt recording, arrears follow-up, concessions/refunds/reversals.</td>
+                <td>Needs accurate ledgers, clear approval thresholds, no silent deletion of financial history, and clean reconciliation without accounting bloat.</td>
+                <td><strong>High Influence</strong> on financial controls, approval rules, and fee workflows.</td>
+              </tr>
+              <tr>
+                <td><strong>Guardian / Parent</strong></td>
+                <td>Viewing linked learner's attendance, homework, notices, published results, and fee demands/receipts/dues; raising queries; keeping permitted contact info current.</td>
+                <td>Wants clear, timely, relevant updates for their own child(ren) in one place rather than hunting through noisy group chats.</td>
+                <td><strong>Key End-Recipient</strong>; must only see authorized learners and never class-wide private data.</td>
+              </tr>
+              <tr>
+                <td><strong>Learner / Student</strong></td>
+                <td>Viewing assigned homework/schedules/published results (as configured); completing/submitting work where enabled.</td>
+                <td>Needs clear, age-appropriate visibility into expected work and academic items within authorized scope.</td>
+                <td><strong>Subject / Secondary User</strong>; identity and records governed by school policy and law.</td>
+              </tr>
+              <tr>
+                <td><strong>Designated Safeguarding / Support Lead &amp; Technical Support</strong></td>
+                <td>Handling sensitive support/incident records on need-to-know basis; governed system continuity, backups, recovery, and support tasks.</td>
+                <td>Needs strict need-to-know access, auditability, clear separation of allegation/observation/finding, and governed support boundaries.</td>
+                <td><strong>Governance / Risk Reviewers</strong> for safeguarding, security, and continuity.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Overlapping Social Roles &amp; Edge Personas</h2>
+        <p>Small schools frequently have users who wear multiple hats simultaneously. The system must support these overlapping identities cleanly:</p>
+        <ul>
+          <li><strong>Teacher Who Is Also a Guardian:</strong> One login, distinct <em>Teacher</em> and <em>Guardian</em> contexts; guardian view shows only their linked child(ren), never whole-class data.</li>
+          <li><strong>Principal Who Is Also a Guardian:</strong> Administrative authority must never silently expand guardian access or blur personal family records with school administration.</li>
+          <li><strong>Staff Member Covering Another Role (Delegation):</strong> E.g., a teacher temporarily delegated class fee recording or substitute attendance for a defined window.</li>
+          <li><strong>Multi-Child Guardian &amp; Shared Phone Users:</strong> One guardian switching between linked children; shared family phones never treated by themselves as proof of guardian authority.</li>
+        </ul>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
