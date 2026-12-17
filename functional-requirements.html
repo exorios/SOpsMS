@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Functional Requirements</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="functional-requirements">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-blue">Artifact 07 · Behavior &amp; Logic</span>
+          <h1>Functional Requirements</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> PM / BA / Tech Lead</span>
+            <span><strong>Timing:</strong> Feeds specs, backlog &amp; QA</span>
+            <span><strong>Paired With:</strong> <a href="business-rules.html">Business Rules</a> · <a href="nfr.html">Non-Functional Reqs</a> · <a href="user-stories.html">User Stories</a></span>
+          </div>
+        </div>
+
+        <p>Functional requirements define concrete capabilities, inputs, outputs, and behaviors that <span data-config="productShortName"></span> must provide across school operations.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>FR ID</th>
+                <th>Area</th>
+                <th>Required Capability &amp; Behavior</th>
+                <th>Key Inputs &amp; Outputs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>FR-01</strong></td>
+                <td>School &amp; Academic Setup (SO-01, SO-04)</td>
+                <td>Configure school profile, single or multiple campuses, academic years, terms, calendar dates, grades, sections, subjects, and school operational settings with effective dates.</td>
+                <td><strong>In:</strong> Profile, calendar, grade/section/subject/fee structures. <strong>Out:</strong> Active school configuration &amp; versioned history.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-02</strong></td>
+                <td>Identity, Roles &amp; Context Switching (SO-05, SO-20)</td>
+                <td>Maintain individual accounts, multiple simultaneous role assignments with explicit scopes, overlapping social roles (e.g., Teacher + Guardian), and visible context switching.</td>
+                <td><strong>In:</strong> Person, account, role, scope, active context. <strong>Out:</strong> Scoped views, role-aware actions, audit log.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-03</strong></td>
+                <td>Temporary Delegation (SO-05, SO-20)</td>
+                <td>Allow authorized grantors (e.g., Principal) to grant time-bounded, scope-limited roles/responsibilities with start/expiry, optional limits, early revocation, and register visibility.</td>
+                <td><strong>In:</strong> Grantor, recipient, role, scope, start/expiry, reason. <strong>Out:</strong> Active/expired/revoked delegation state &amp; notifications.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-04</strong></td>
+                <td>Admissions, Learner ID &amp; Enrolment (SO-02, SO-03)</td>
+                <td>Track enquiries and applications, match or create a permanent Learner ID, create dated school affiliations, link verified guardians/contacts, and enrol learners into classes/sections.</td>
+                <td><strong>In:</strong> Learner/guardian details, documents, admission decision, placement. <strong>Out:</strong> Learner ID, affiliation, roster &amp; guardian links.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-05</strong></td>
+                <td>Attendance &amp; Follow-Up (SO-06)</td>
+                <td>Support fast roster attendance with bulk marking and individual exceptions (present, absent, late, leave, early departure), policy-driven guardian alerts, missing-submission tracking, and auditable corrections.</td>
+                <td><strong>In:</strong> Class/date/session, statuses, reasons/times. <strong>Out:</strong> Attendance register, summaries, alerts, audit trail.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-06</strong></td>
+                <td>Teaching Notes &amp; Homework (SO-07, SO-08)</td>
+                <td>Support optional lesson/topic coverage notes and homework assignment to class/group/learner with due dates, resources, distinct status states, guardian visibility, and completion/feedback tracking.</td>
+                <td><strong>In:</strong> Class/subject, topic/instructions, due date, status/feedback. <strong>Out:</strong> Homework feed, due/overdue views, completion/feedback records.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-07</strong></td>
+                <td>Notices &amp; Guardian Engagement (SO-09, SO-14)</td>
+                <td>Publish scoped notices/announcements/calendar events and support learner-specific messages and tracked guardian queries with audience preview and optional delivery/acknowledgement tracking.</td>
+                <td><strong>In:</strong> Audience, message/query, attachments, schedule. <strong>Out:</strong> Scoped notices, threads, query status, delivery/ack states.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-08</strong></td>
+                <td>Assessments &amp; Results (SO-10–SO-12)</td>
+                <td>Configure assessment cycles/types, record marks/grades, review/moderate entries, approve/publish versioned results/reports to authorized guardians, and record factual academic observations.</td>
+                <td><strong>In:</strong> Assessment plan, marks/grades/observations, approvals. <strong>Out:</strong> Versioned results, report cards, class summaries.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-09</strong></td>
+                <td>Student Fee Operations (SO-13)</td>
+                <td>Configure fee heads/plans, assign learner plans, generate demands/invoices, record payments &amp; issue receipts, track dues/arrears, show guardian fee status, and route concessions/refunds/reversals for approval.</td>
+                <td><strong>In:</strong> Fee plans, demands, payments, concessions/reversals. <strong>Out:</strong> Learner ledger, receipts, balances, collection/arrears views.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-10</strong></td>
+                <td>Support, Incidents &amp; Safeguarding (SO-15, SO-16)</td>
+                <td>Record learner concerns and follow-up actions, and handle sensitive incidents/safeguarding records with strict need-to-know access, handover support, and audit trails.</td>
+                <td><strong>In:</strong> Factual observations, sensitivity/scope, actions, handovers. <strong>Out:</strong> Follow-up queue, restricted incident log, audit history.</td>
+              </tr>
+              <tr>
+                <td><strong>FR-11</strong></td>
+                <td>Reporting, Rollover, Exit &amp; Continuity (SO-17–SO-20)</td>
+                <td>Provide scoped daily pulse and operational reports/exports, work queues, academic year closure/rollover, learner transfer/exit with affiliation end dates, account recovery, and audit/export history.</td>
+                <td><strong>In:</strong> Filters, promotion/exit decisions, recovery/export requests. <strong>Out:</strong> Dashboards, exports, rolled-over year, exit/audit records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
