@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Requirements Document (PRD)</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="prd">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-blue">Artifact 02 · Strategy</span>
+          <h1>Product Requirements Document (PRD)</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> Product Manager</span>
+            <span><strong>Timing:</strong> Before sprint planning or build</span>
+            <span><strong>Aligned With:</strong> <a href="brd.html">BRD</a> · <a href="functional-requirements.html">Functional Reqs</a> · <a href="user-stories.html">User Stories</a></span>
+          </div>
+        </div>
+
+        <h2>1. Product Vision</h2>
+        <p><strong><span data-config="productName"></span> (<span data-config="productShortName"></span>)</strong> gives school teams a calm, phone-first operational workspace where routine school work—attendance, homework, notices, learner records, assessments, and student fees—is recorded once at the source, shared with the right people, and preserved with clear accountability.</p>
+        <p>Rather than forcing schools into rigid corporate hierarchies or turning software into extra paperwork, <span data-config="productShortName"></span> models how real schools actually run: lean teams, shared or overlapping responsibilities, temporary absence cover, multiple roles per person, and varying school policies.</p>
+
+        <h2>2. Design Principles</h2>
+        <ol>
+          <li><strong>Model real work, not idealized org charts:</strong> Support one person handling multiple duties and temporary cover for absent colleagues.</li>
+          <li><strong>Separate person, account, role, assignment, scope, delegation, permission, and context:</strong> Never conflate who a person is with what they can do in a given moment.</li>
+          <li><strong>Make routine recordkeeping mobile-native:</strong> Favor rosters, bulk actions, smart defaults, templates, search, drafts, and clear confirmations over long forms.</li>
+          <li><strong>Capture once; reuse with permission:</strong> Avoid recreating the same attendance, receipt, or homework record across multiple registers or chats.</li>
+          <li><strong>Keep context visible:</strong> Always show the active school, campus, class, learner, and role context so users never act in the wrong place by mistake.</li>
+          <li><strong>Explicit, reviewable authority:</strong> Never grant access by URL guess, dropdown selection, or unverified profile attributes.</li>
+          <li><strong>History matters:</strong> Preserve who did what, when, why, and before/after values on corrections and adjustments—never silently erase history.</li>
+          <li><strong>Design for exceptions:</strong> Substitutes, mid-year moves, staff exits, principal handovers, guardian changes, and spotty connections are normal operational events.</li>
+          <li><strong>Do not become new paperwork:</strong> Keep routine actions light and structured.</li>
+          <li><strong>Validate with the first school:</strong> Combine operational estimation with real school observation, usability testing, and measured outcomes.</li>
+        </ol>
+
+        <h2>3. Release Scope (V0.1 Foundation vs. V1.0 School Ops Baseline)</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-teal">V0.1 Working Foundation</span>
+            <h3>Foundational Release Increment</h3>
+            <ul>
+              <li>School environment, single-school data boundary, and configurable academic/operational setup.</li>
+              <li>Authentication, account lifecycle, and staff/guardian/learner identity foundations (including permanent Learner ID &amp; time-bounded school affiliation).</li>
+              <li>Role-based access, scope-aware authorization, multiple roles per person, and explicit context switching.</li>
+              <li>Scoped temporary delegation with start/expiry, early revocation, and audit history.</li>
+              <li>Admin/principal configuration, audit/history and safe correction patterns, notification preferences, and phone-first core workflows.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge badge-blue">V1.0 School Ops Baseline</span>
+            <h3>Expanded Operational Coverage</h3>
+            <ul>
+              <li>Full expansion across the 20 lifecycle areas (<a href="process-models.html">SO-01 to SO-20</a>) once validated and prioritized.</li>
+              <li>Student fee operations depth (fee plans, learner accounts, demands/invoices, concessions, receipts, dues, reversals/adjustments, and guardian fee status).</li>
+              <li>Complete assessment, results publication/versioning, learner support, restricted incident/safeguarding workflows, year rollover, and transfer/exit flows.</li>
+              <li>Oversight dashboards, work queues, and controlled export/print bridges.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>4. Core Capabilities Summary</h2>
+        <p>Detailed system behaviors are specified in <a href="functional-requirements.html">Functional Requirements</a> and <a href="business-rules.html">Business Rules</a>; core capability pillars include:</p>
+        <ul>
+          <li><strong>Identity, Roles &amp; Context Switching:</strong> Individual accounts, multi-role support (e.g., Teacher + Guardian), visible active context, and safe switching without credential sharing.</li>
+          <li><strong>Temporary Delegation:</strong> Time-bounded, scope-constrained grants (e.g., cover for a class or fee task) with automatic expiry, immediate revocation, and full audit trail.</li>
+          <li><strong>Admissions, Enrolment &amp; Learner Continuity:</strong> Enquiry/application tracking, permanent Learner ID, time-bounded school affiliation, verified guardian relationships, and class/subject allocation.</li>
+          <li><strong>Daily Classroom &amp; Guardian Workflows:</strong> Fast class attendance with bulk actions and auditable corrections, optional lesson notes, homework assignment/completion/feedback, notices, and two-way queries.</li>
+          <li><strong>Assessments, Results &amp; Student Fees:</strong> Configurable assessment cycles, mark entry and review, versioned result publication, and auditable fee ledgers, receipts, concessions, and adjustments.</li>
+          <li><strong>Safeguarding, Rollover, Exit &amp; Oversight:</strong> Need-to-know support/incident records, clean academic-year rollover, governed transfer/exit, and scoped leadership dashboards/reports.</li>
+        </ul>
+
+        <h2>5. Product Success Metrics</h2>
+        <ul>
+          <li><strong>Task Completion Time:</strong> Time required for routine mobile tasks (such as marking class attendance or recording a payment) compared to baseline workflows.</li>
+          <li><strong>Error &amp; Correction Rate:</strong> Frequency of wrong entries, duplicate records, or post-submission corrections.</li>
+          <li><strong>Missing-Record Rate:</strong> Frequency of unsubmitted attendance, unrecorded outcomes, or untracked follow-ups.</li>
+          <li><strong>Follow-Up Effort:</strong> Time and back-and-forth needed to chase missing records, parent acknowledgements, or fee dues.</li>
+          <li><strong>Mobile &amp; Resilience Performance:</strong> Successful completion on everyday phones and safe behavior under interrupted connectivity.</li>
+          <li><strong>User &amp; Leadership Satisfaction:</strong> Qualitative and quantitative feedback from teachers, admins, accountants, principals, and guardians.</li>
+        </ul>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
