@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Process Models</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="process-models">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-blue">Artifact 06 · Behavior &amp; Logic</span>
+          <h1>Process Models</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> BA / Operations Lead</span>
+            <span><strong>Timing:</strong> Before automating or redesigning workflows</span>
+            <span><strong>Coverage:</strong> 20 Lifecycle Areas (SO-01–SO-20) · Cross-Cutting Events · Visual Flows</span>
+          </div>
+        </div>
+
+        <h2>1. Multi-Dimensional Operational Classification</h2>
+        <p>Operations in <span data-config="productShortName"></span> are tagged across eight lenses so one unified inventory supports calendars, permissions, approvals, reporting, and workflow status:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Classification Lens</th>
+                <th>Categories / Examples</th>
+                <th>Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Frequency</strong></td><td>Real-time/as-needed; multiple times daily; daily; weekly; monthly; termly; annual; exceptional</td><td>Plans reminders, dashboards, workload, and automation.</td></tr>
+              <tr><td><strong>Operational Type</strong></td><td>Record/transaction; approval/decision; communication; teaching support; monitoring/reporting; configuration; lifecycle transition</td><td>Identifies reusable workflow patterns.</td></tr>
+              <tr><td><strong>Calendar Cycle</strong></td><td>Admission cycle; school day; week; month; term; exam cycle; academic year; closure/transition</td><td>Builds calendars and recurring checklists.</td></tr>
+              <tr><td><strong>Lifecycle Stage</strong></td><td>Enquiry; admission; enrolment; active learner; assessment; promotion; transfer/exit</td><td>Keeps the learner journey coherent.</td></tr>
+              <tr><td><strong>Actor</strong></td><td>Principal; admin; teacher; class teacher; accountant; guardian; learner; support staff</td><td>Clarifies responsibility and handoffs.</td></tr>
+              <tr><td><strong>Scope</strong></td><td>Individual learner; class; grade; campus; whole school; external/governed exchange</td><td>Defines access boundaries and reporting levels.</td></tr>
+              <tr><td><strong>Risk / Criticality</strong></td><td>Routine; important; sensitive; financial; safeguarding/restricted</td><td>Informs approvals, audit, visibility, and correction rules.</td></tr>
+              <tr><td><strong>Record State</strong></td><td>Draft; submitted; approved; published; completed; corrected; cancelled; archived</td><td>Makes workflow status clear across lifecycles.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Visual Process Maps (Mermaid Diagrams)</h2>
+        <p>Visual orientation flows for core school lifecycles (configurable per school policy and validated during discovery):</p>
+
+        <h3>A. End-to-End Learner &amp; School-Operations Lifecycle</h3>
+        <div class="card">
+          <pre class="mermaid">
+flowchart TD
+  A[Family Enquiry] --> B[Application & Review]
+  B --> C{Admission Decision}
+  C -->|Not Admitted / Withdrawn| D[Close Application with History]
+  C -->|Offer Accepted| E[Create or Match Permanent Learner ID]
+  E --> F[Create Time-Bounded School Affiliation]
+  F --> G[Verify Guardian Relationships]
+  G --> H[Assign Academic Year, Grade & Section]
+  H --> I[Active Learner Operations]
+  I --> I1[Attendance, Teaching & Homework]
+  I --> I2[Fees & Guardian Communication]
+  I --> I3[Assessment & Results]
+  I1 --> J[Progress Review & Support Follow-Up]
+  I2 --> J
+  I3 --> J
+  J --> K{Year-End / Learner Movement}
+  K -->|Promote / Continue| L[New Year & Class Allocation]
+  L --> I
+  K -->|Transfer / Withdraw| M[Close School Affiliation]
+  M --> N[Prepare Authorized Records & Transfer]
+  N --> O[Retain Learner Identity & Governed History]
+          </pre>
+        </div>
+
+        <h3>B. Identity, Roles &amp; Temporary Delegation</h3>
+        <div class="card">
+          <pre class="mermaid">
+flowchart TD
+  P[Person] --> Acc[One Authenticated Account]
+  Acc --> Rel[Verified Relationships & Staff Membership]
+  Rel --> Norm[Normal Role Assignments]
+  Rel --> Del[Temporary Delegation Grant]
+  Del --> Sel[Grantor Selects Recipient & Role]
+  Sel --> Scope[Set Scope, Actions, Start & Expiry]
+  Scope --> Conf{Authorized Grant Confirmed?}
+  Conf -->|No| NoChg[No Access Change]
+  Conf -->|Yes| Rec[Record Grant & Notify Recipient]
+  Norm --> Ctx[User / Recipient in Authorized Context]
+  Rec --> Ctx
+  Ctx --> Check[Check Permission & Scope on Every Action]
+  Check --> Valid{Grant Still Valid & Not Revoked?}
+  Valid -->|Yes| Allow[Allow Permitted Action & Audit]
+  Valid -->|No| Deny[Deny Action; Explain Expired / Revoked Access]
+          </pre>
+        </div>
+
+        <h3>C. Daily Attendance &amp; Follow-Up</h3>
+        <div class="card">
+          <pre class="mermaid">
+flowchart TD
+  S1[School Day or Session Begins] --> S2[Assigned Staff Opens Roster]
+  S2 --> S3[Check Role, Class Scope & Active Roster]
+  S3 --> S4[Mark Common Status in Bulk]
+  S4 --> S5[Record Exceptions: Late, Leave, Early Departure]
+  S5 --> S6[Review Roster & Submit]
+  S6 --> S7[Save Attendance with Actor, Date, Session & History]
+  S7 --> S8{Guardian Notification Required by Policy?}
+  S8 -->|Yes| S9[Send to Verified Authorized Guardian & Track Delivery]
+  S8 -->|No| S10[Update Attendance Overview]
+  S9 --> S10
+  S10 --> S11{Missing or Disputed Record?}
+  S11 -->|Missing| S12[Reminder or Authorized Reassignment]
+  S11 -->|Disputed / Incorrect| S13[Request Correction with Reason -> Audited Correction]
+  S12 --> S14[Close Follow-Up]
+  S13 --> S14
+          </pre>
+        </div>
+
+        <h3>D. Student Fee Transaction &amp; Reconciliation</h3>
+        <div class="card">
+          <pre class="mermaid">
+flowchart TD
+  F1[Configure Fee Plan & Effective Dates] --> F2[Assign Applicable Plan to Learner]
+  F2 --> F3[Generate Demand / Invoice]
+  F3 --> F4[Guardian / Payer Views Demand]
+  F4 --> F5[Payment Received & Recorded]
+  F5 --> F6[Issue Receipt & Update Balance]
+  F6 --> F7{Adjustment, Concession, Refund or Correction?}
+  F7 -->|No| F10[Reconcile & Report Balance]
+  F7 -->|Yes| F8[Route for Required Approval]
+  F8 --> F9{Approved?}
+  F9 -->|Yes| F11[Post Traceable Adjustment / Reversal]
+  F9 -->|No| F12[Keep Original Transaction; Record Rejection]
+  F11 --> F10
+  F12 --> F10
+          </pre>
+        </div>
+
+        <h2>3. School Operations Lifecycle Inventory (SO-01 to SO-20)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Lifecycle Area</th>
+                <th>Typical Trigger</th>
+                <th>Main Actors</th>
+                <th>Core Records / Outputs</th>
+                <th>Cadence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SO-01</strong></td><td>School and academic setup</td><td>School setup or new academic year / config change</td><td>Principal/owner, admin, academic/finance staff</td><td>School profile, campuses, academic years, terms, grades, sections, subjects, calendars, rules</td><td>Annual / as changed</td></tr>
+              <tr><td><strong>SO-02</strong></td><td>Enquiry and admissions</td><td>Guardian enquires, applies, or visits</td><td>Guardian, admissions/admin, principal, assessor</td><td>Enquiry, application, documents, assessment/interview, decision, offer</td><td>Seasonal / daily</td></tr>
+              <tr><td><strong>SO-03</strong></td><td>Learner enrolment and guardian linking</td><td>Admission accepted</td><td>Admin, guardian, principal/approver</td><td>Permanent Learner ID, school affiliation, guardian links, emergency contacts, enrolment</td><td>Per admission / as changed</td></tr>
+              <tr><td><strong>SO-04</strong></td><td>Class and academic allocation</td><td>Enrolment, promotion, section or teacher change</td><td>Principal, academic lead, admin, class teachers</td><td>Grade/section placement, class/subject teacher assignments, rosters</td><td>Annual / on change</td></tr>
+              <tr><td><strong>SO-05</strong></td><td>Staff and responsibility management</td><td>Staff joins, changes role, takes leave/cover, or exits</td><td>Principal, VP, admin, staff</td><td>Staff profile, employment status, role assignments, scopes, delegation history</td><td>As needed / annual</td></tr>
+              <tr><td><strong>SO-06</strong></td><td>Daily attendance</td><td>School day/session begins or presence changes</td><td>Teacher, class teacher, admin, guardian</td><td>Attendance session, present/absent/late/leave, correction history, follow-up</td><td>Daily</td></tr>
+              <tr><td><strong>SO-07</strong></td><td>Daily teaching operations</td><td>Lesson or teaching day begins</td><td>Teacher, class teacher, academic lead, principal</td><td>Lesson/topic coverage, class diary/notes, syllabus view (if used)</td><td>Daily / weekly</td></tr>
+              <tr><td><strong>SO-08</strong></td><td>Homework and classwork</td><td>Teacher assigns work</td><td>Teacher, learner, guardian, class teacher</td><td>Assignment, instructions, due date, resources, completion/submission, feedback</td><td>Daily</td></tr>
+              <tr><td><strong>SO-09</strong></td><td>Parent/guardian engagement</td><td>Notice, query, concern, or PTM</td><td>Teacher, admin, principal, guardian</td><td>Message/query thread, notices, PTM schedule, response/acknowledgement</td><td>Daily / as needed</td></tr>
+              <tr><td><strong>SO-10</strong></td><td>Academic monitoring</td><td>Concern, review cycle, or checkpoint</td><td>Teacher, class teacher, academic lead, principal</td><td>Factual observation, progress note, intervention/follow-up, evidence</td><td>Weekly / monthly / termly</td></tr>
+              <tr><td><strong>SO-11</strong></td><td>Assessment planning and execution</td><td>Assessment cycle begins</td><td>Academic lead, teacher, admin</td><td>Assessment plan, schedule, subject/class entries, marks/rubrics</td><td>Termly / as scheduled</td></tr>
+              <tr><td><strong>SO-12</strong></td><td>Results and reporting</td><td>Marks ready for checking and release</td><td>Teacher, exam/admin staff, academic lead, principal, guardian</td><td>Moderated marks, versioned result/report card, publication record</td><td>Termly / annual</td></tr>
+              <tr><td><strong>SO-13</strong></td><td>Student fee operations</td><td>Fee schedule, billing period, payment, concession, refund, arrears</td><td>Accountant, admin, principal, guardian, approver</td><td>Fee plan, learner ledger, demand/invoice, concession, receipt, balance, adjustments</td><td>Monthly / as needed</td></tr>
+              <tr><td><strong>SO-14</strong></td><td>General administration and communication</td><td>Announcement, circular, event, closure, update</td><td>Principal, admin, teachers, guardians</td><td>Notice, circular, calendar event, acknowledgement status</td><td>As needed / weekly</td></tr>
+              <tr><td><strong>SO-15</strong></td><td>Learner support and follow-up</td><td>Concern or support need raised</td><td>Teacher, class teacher, principal, authorized support staff</td><td>Concern, observation, action, referral, follow-up, restricted notes</td><td>As needed</td></tr>
+              <tr><td><strong>SO-16</strong></td><td>Discipline, incidents and safeguarding</td><td>Incident, injury, serious behaviour, or safeguarding concern</td><td>Teacher, principal, designated safeguarding/authorized lead</td><td>Incident record, action log, restricted communication, follow-up &amp; closure</td><td>Exceptional / as needed</td></tr>
+              <tr><td><strong>SO-17</strong></td><td>School reporting and oversight</td><td>Daily/weekly/monthly review or leadership request</td><td>Principal, VP, admin, accountant, academic lead</td><td>Pulse, attendance, admissions, staffing, homework, assessment, fee, delegation &amp; exception views</td><td>Daily / weekly / monthly</td></tr>
+              <tr><td><strong>SO-18</strong></td><td>Academic year closure and rollover</td><td>Academic year ends</td><td>Principal, admin, academic lead, teachers, accountant</td><td>Progression decisions, next-year placements, preserved historical year, rollover report</td><td>Annual</td></tr>
+              <tr><td><strong>SO-19</strong></td><td>Learner transfer, withdrawal and exit</td><td>Transfer/withdrawal requested or exit recorded</td><td>Guardian, admin, principal, accountant</td><td>Exit record, clearance, transfer documents/export, affiliation end date</td><td>As needed</td></tr>
+              <tr><td><strong>SO-20</strong></td><td>System administration and continuity</td><td>Account, role, config, support, or continuity event</td><td>School admin, principal, technical support, owner/board</td><td>User access state, role/delegation log, audit trail, support/continuity records</td><td>As needed</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Process Specification Standard &amp; Cross-Cutting Events</h2>
+        <p>Every detailed process specification captures: <em>Process ID &amp; name, purpose/outcome, trigger, frequency/cycle, actors &amp; owner, preconditions, inputs, main flow, decisions/approvals, records created/updated, communications, exceptions, permissions/scope, audit/history, outputs, dependencies, acceptance criteria, and open questions</em>.</p>
+        <p>Cross-cutting operational events explicitly handled across workflows include: new teacher onboarding, substitute teacher cover, teacher changing class, teacher leaving, new principal succession, principal unavailability, guardian/custody changes, guardian with multiple children, parent-teacher overlap, staff holding multiple roles, temporary delegation expiry, attendance/receipt corrections, learner section changes, learner transfer/re-enrolment, shared family phone, lost/stolen phone, connectivity interruption, duplicate profile review, calendar updates, data correction requests, upgrades/schema changes, and school closure/ownership change.</p>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+  </script>
+</body>
+</html>
