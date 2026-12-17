@@ -2,22 +2,36 @@
  * Shared Navigation, Global Variable Binding & Layout Injector
  */
 (function () {
-  const cfg = window.SITE_CONFIG;
-  if (!cfg) return;
+  const cfg = window.SITE_CONFIG || {
+    productName: "School Operations & Management System",
+    productShortName: "SOpsMS",
+    schoolName: "Reference Partner School",
+    organizationName: "Edriot Labs",
+    version: "v0.1 (Full Product Baseline)",
+    status: "Active Product Specification — Pre-Engineering",
+    lastUpdated: "December 2026",
+    referenceProfile: "Single Campus · Nursery to Class 8 · ~500 Learners",
+    tagline: "Phone-first, low-friction school operations designed around real-world workflows, explicit authority, and trustworthy records.",
+    artifacts: [
+      { id: "home", title: "Overview", shortTitle: "Overview", file: "index.html", category: "HQ" },
+      { id: "brd", title: "Business Requirements Document (BRD)", shortTitle: "1. BRD", file: "brd.html", category: "Strategy" },
+      { id: "prd", title: "Product Requirements Document (PRD)", shortTitle: "2. PRD", file: "prd.html", category: "Strategy" },
+      { id: "stakeholders", title: "Stakeholder & User Analysis", shortTitle: "3. Stakeholders", file: "stakeholders.html", category: "Discovery & UX" },
+      { id: "user-journeys", title: "User Journeys", shortTitle: "4. User Journeys", file: "user-journeys.html", category: "Discovery & UX" }
+    ]
+  };
 
   const pageId = document.body.dataset.page || "home";
   const currentArtifact = cfg.artifacts.find(a => a.id === pageId) || cfg.artifacts[0];
 
-  // Update <title> dynamically using global config
   document.title = pageId === "home"
     ? `${cfg.productShortName} — ${cfg.productName}`
     : `${currentArtifact.title} | ${cfg.productShortName}`;
 
-  // Group artifacts by category for sidebar
   const categories = ["HQ", "Strategy", "Discovery & UX", "Behavior & Logic", "Quality & Delivery", "Planning & Governance"];
   let navHtml = "";
   categories.forEach(cat => {
-    const items = cfg.artifacts.filter(a => a.category === cat);
+    const items = (cfg.artifacts || []).filter(a => a.category === cat);
     if (!items.length) return;
     navHtml += `<div class="nav-group-label">${cat}</div>`;
     items.forEach(item => {
@@ -26,7 +40,6 @@
     });
   });
 
-  // Inject Sidebar
   const sidebarEl = document.getElementById("site-sidebar");
   if (sidebarEl) {
     sidebarEl.innerHTML = `
@@ -39,7 +52,6 @@
     `;
   }
 
-  // Inject Topbar
   const topbarEl = document.getElementById("site-topbar");
   if (topbarEl) {
     topbarEl.innerHTML = `
@@ -54,7 +66,6 @@
     `;
   }
 
-  // Inject Footer
   const footerEl = document.getElementById("site-footer");
   if (footerEl) {
     footerEl.innerHTML = `
@@ -63,13 +74,11 @@
     `;
   }
 
-  // Mobile Menu Toggle
   const toggleBtn = document.getElementById("menu-toggle");
   if (toggleBtn && sidebarEl) {
     toggleBtn.addEventListener("click", () => sidebarEl.classList.toggle("open"));
   }
 
-  // Bind any data-config="key" placeholders anywhere in page HTML
   document.querySelectorAll("[data-config]").forEach(el => {
     const key = el.getAttribute("data-config");
     if (cfg[key] !== undefined) {
