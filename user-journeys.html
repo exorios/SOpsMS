@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Journeys</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body data-page="user-journeys">
+  <div class="app-shell">
+    <aside class="sidebar" id="site-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="content">
+        <div class="doc-header">
+          <span class="badge badge-teal">Artifact 04 · Discovery &amp; UX</span>
+          <h1>User Journeys</h1>
+          <div class="doc-meta-grid">
+            <span><strong>Owner:</strong> UX / Product Designer / PM</span>
+            <span><strong>Timing:</strong> During design and scoping</span>
+            <span><strong>Focus:</strong> Phone-first flows across touchpoints, states, and user emotions</span>
+          </div>
+        </div>
+
+        <p>These end-to-end journeys illustrate how users experience <span data-config="productShortName"></span> in real school moments—highlighting touchpoints, system states, and emotional shifts from friction to confidence.</p>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-blue">Journey 01 · Daily Classroom</span>
+          <h3>Morning Class Attendance &amp; Absence Follow-Up (Class Teacher)</h3>
+          <p><strong>Context:</strong> Morning bell rings; teacher has a phone and 40+ learners in class.</p>
+          <ol>
+            <li><strong>Open Roster:</strong> Opens app on phone; defaults to active school, today's date, and assigned class/session with visible context indicator. <em>(Emotion: Focused, avoiding paper book hunt)</em></li>
+            <li><strong>Bulk + Exceptions:</strong> Marks class Present in bulk, then taps only exceptions (Late, Leave, Absent) with time or reason where configured. <em>(Emotion: Fast, low typing burden)</em></li>
+            <li><strong>Submit &amp; Confirm:</strong> Reviews roster summary and submits; sees clear confirmation state and sync status. <em>(Emotion: Reassured record is saved once)</em></li>
+            <li><strong>Policy Notification &amp; Follow-Up:</strong> Configured guardian alerts queue/send; office/teacher tracks unsubmitted classes or unexplained absences and logs any auditable correction with reason. <em>(Emotion: Calm, no forgotten follow-ups)</em></li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-teal">Journey 02 · Authority &amp; Cover</span>
+          <h3>Temporary Role Delegation &amp; Expiry (Principal → Staff Member)</h3>
+          <p><strong>Context:</strong> An accountant or class teacher is out; temporary cover is needed for two days.</p>
+          <ol>
+            <li><strong>Grant Scoped Authority:</strong> Principal selects existing staff account, chooses delegated role (e.g., Class Accountant or Substitute Attendance), sets class/campus scope, start/expiry time, and optional limits. <em>(Emotion: Controlled, no password sharing)</em></li>
+            <li><strong>Plain-Language Review:</strong> System shows exact permissions and scope before confirmation, logs the grant, and notifies the recipient in-app.</li>
+            <li><strong>Context Switch &amp; Work:</strong> Recipient switches into the delegated context and performs permitted actions within scope; every action is audited under their own account and authority context. <em>(Emotion: Clear boundaries, confident)</em></li>
+            <li><strong>Expiry or Revocation:</strong> When time expires or principal revokes early, authority stops immediately while keeping saved records and audit history intact; recipient sees a clear status explanation.</li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-amber">Journey 03 · Overlapping Identity</span>
+          <h3>Switching Between Teacher and Guardian Roles (One Person, Two Contexts)</h3>
+          <p><strong>Context:</strong> A teacher at the school also has a child enrolled as a learner.</p>
+          <ol>
+            <li><strong>Single Sign-In:</strong> Logs in once with personal account; verified staff assignment and verified guardian relationship are both active.</li>
+            <li><strong>Explicit Context Indicator:</strong> Header clearly shows active context (e.g., <em>Teacher · Class 4</em>) so work and family views never blend.</li>
+            <li><strong>Safe Switch:</strong> Switches to <em>Guardian · [Child Name]</em> without logging out; sees only authorized learner items (homework, attendance, notices, results, fee status) and never whole-class staff data or self-approved actions. <em>(Emotion: Safe, unambiguous)</em></li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-blue">Journey 04 · Classroom &amp; Home</span>
+          <h3>Daily Homework Assignment &amp; Guardian Visibility</h3>
+          <ol>
+            <li><strong>Assign on Phone:</strong> Teacher picks class/group/learner, subject, instructions, due date, and optional attachment, previews audience, and publishes.</li>
+            <li><strong>Learner &amp; Guardian View:</strong> Authorized learner and guardian see clear assignment details and due date without digging through group chats.</li>
+            <li><strong>Track &amp; Feedback:</strong> Teacher tracks completion/submission states (assigned, viewed, submitted, completed, reviewed) and records brief feedback or follow-up.</li>
+          </ol>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <span class="badge badge-teal">Journey 05 · Finance &amp; Governance</span>
+          <h3>Fee Payment, Receipt &amp; Controlled Adjustment (Accountant &amp; Approver)</h3>
+          <ol>
+            <li><strong>Record Payment:</strong> Accountant locates learner fee account, enters payment amount, date, method, and reference, prevents duplicate submission, issues receipt, and updates balance.</li>
+            <li><strong>Guardian Transparency:</strong> Guardian views learner demands, receipts, and current balance/dues for authorized learners.</li>
+            <li><strong>Concession / Reversal:</strong> If a concession, refund, or correction is needed, it routes for required approval (enforcing thresholds/separation of duties) and posts a traceable adjustment/reversal rather than silently erasing history.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-amber">Journey 06 · Lifecycle Transition</span>
+          <h3>Learner Enrolment &amp; Year-End Rollover / Exit (Admin &amp; Principal)</h3>
+          <ol>
+            <li><strong>Enrolment:</strong> Confirmed admission matches or creates a permanent Learner ID, creates a dated school affiliation, verifies guardian links, and places learner into grade/section.</li>
+            <li><strong>Year Rollover or Exit:</strong> At year-end or withdrawal, promotion/repeat/transfer decisions are recorded with effective dates, prior-year history stays intact, and exits end school affiliation while preserving governed learner identity and records.</li>
+          </ol>
+        </div>
+      </main>
+
+      <footer class="footer" id="site-footer"></footer>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/nav.js"></script>
+</body>
+</html>
